@@ -17,7 +17,10 @@ export function Hero() {
       <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
         <div>
           <p className="label text-gold">{eyebrow}</p>
-          <h1 className="mt-5 max-w-[15ch] text-balance font-display text-[2.6rem] font-light leading-[1.02] tracking-[-0.015em] text-cream sm:text-6xl lg:text-[5.25rem]">
+          {/* Same lines before and after Fraunces loads, so nothing jumps: the
+              width is in em (ch changes with the font), and phones under 414px,
+              where the title takes 4 lines, keep room for all 4. */}
+          <h1 className="mt-5 max-w-[9em] max-[414px]:min-h-[4lh] text-balance font-display text-[2.6rem] font-light leading-[1.02] tracking-[-0.015em] text-cream sm:text-6xl lg:text-[5.25rem]">
             {title}
           </h1>
         </div>

@@ -33,6 +33,17 @@
   --font-mono: var(--font-plex-mono); /* small uppercase labels only */
 }
 
+/* Stand-in while Fraunces loads, sized so the hero heading wraps on the same
+   lines (app/layout.tsx). The overrides keep next/font's ascent and descent. */
+@font-face {
+  font-family: "Fraunces Display Fallback";
+  src: local("Times New Roman");
+  size-adjust: 94.7%;
+  ascent-override: 103.3%;
+  descent-override: 26.9%;
+  line-gap-override: 0%;
+}
+
 /* Fraunces, softened to match entertheteatemple.com's headings */
 .font-display {
   font-variation-settings: "SOFT" 50;

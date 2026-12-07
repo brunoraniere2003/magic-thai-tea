@@ -14,6 +14,11 @@ const fraunces = Fraunces({
   subsets: ["latin"],
   axes: ["SOFT", "opsz"],
   display: "swap",
+  // next/font sizes its fallback for body text, but at display sizes Fraunces
+  // is ~18% narrower: the hero heading wrapped one line more until the font
+  // arrived, and the page jumped (CLS 0.03). Our fallback is sized for the hero.
+  adjustFontFallback: false,
+  fallback: ["Fraunces Display Fallback", "Georgia", "serif"],
 });
 
 const plexMono = IBM_Plex_Mono({
