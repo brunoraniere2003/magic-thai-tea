@@ -27,9 +27,10 @@
 - [x] Popup do Cal.com abre no clique, com o calendário.
 
 ## 6. No ar
-- [ ] Push em `main`; conferir o site ao vivo (curl + navegador); screenshots desktop e celular para o Ethan.
-- [ ] LCP/CLS ao vivo contra a linha de base (desktop 1332 ms / 0,002 · mobile 1144 ms / 0).
-- [ ] Tea Temple: `netlify.toml` com `/tea-list` (200) antes do `/*` 301 → `https://theredflyingdragon.com/`; conferir raiz, caminho, `www` e o POST do Tea List.
+- [x] Push em `main`; conferir o site ao vivo (curl + navegador); screenshots desktop e celular para o Ethan.
+- [x] Eventos pagos criados no Cal.com (B22) e ligados em `SITE.cal`; as 4 páginas respondem 200.
+- [x] LCP/CLS ao vivo contra a linha de base (desktop 1332 ms / 0,002 · mobile 1144 ms / 0). Primeira medição: LCP 1204 / 1200 ms, mas CLS 0,032 no desktop numa primeira visita: o fallback do Fraunces (Times a 115%, calculado pelo next/font para texto corrido) é 22% mais largo no tamanho do hero, e o título quebrava uma linha a mais até a fonte chegar. Correção: fallback próprio a 94,7% (`globals.css`), `max-w` do h1 em `em` (o `ch` muda com a fonte) e altura de 4 linhas reservada em celulares abaixo de 414 px. Com as fontes atrasadas 1,5 s: CLS 0 em desktop, tablet, iPhone, Pixel e 360 px.
+- [x] Tea Temple: `netlify.toml` com `/tea-list` (200 → `thanks.html`) antes do `/*` 301 → `https://theredflyingdragon.com/`. Raiz, `/shop`, `/CLAUDE.md`, `http://` e `www` dão 301 (o `www` em 2 saltos); POST em `/tea-list` com `form-name=tea-list` dá 200 e com um formulário inexistente dá 404, ou seja, o handler de formulários da Netlify continua recebendo.
 
 ## 7. Pendências do Ethan
 Em `docs/blockers.md` (B23–B28).
