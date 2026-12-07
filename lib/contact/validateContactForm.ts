@@ -14,12 +14,12 @@ export interface ContactValues {
   message: string;
 }
 
+/** Lined up with the booking tracks on the page (spec 039 R18). */
 export const EVENT_TYPES = [
-  "Corporate",
-  "Wedding",
-  "Private party",
-  "Venue residency",
-  "Community or festival",
+  "Private Residence",
+  "Executive Retreat",
+  "Bespoke Event / Wedding",
+  "Virtual",
   "Other",
 ] as const;
 

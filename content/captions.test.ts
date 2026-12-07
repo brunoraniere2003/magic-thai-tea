@@ -82,19 +82,14 @@ describe("CAPTIONS", () => {
   const PENDING_PHOTOS: Record<string, string> = {
     // Blocker: the file at this path is a stock placeholder (a hand holding a
     // phone), so the caption cannot be attached to it without captioning a lie.
-    // Ethan owes a photo of the posture; then point this key at it and add the
-    // photo to the Tai Chi gallery in content/home.ts.
+    // Ethan owes a photo of the posture; then point this key at it and show
+    // the photo through <Figure>.
     "/images/worlds/taichi.jpg": "awaiting a real Golden Rooster photo",
   };
 
   it("has no UNTRACKED orphan: a caption is rendered, or listed as pending", () => {
-    const rendered = new Set<string>([
-      ...HOME.practices.flatMap((practice) => [
-        practice.image.src,
-        ...(practice.gallery ?? []).map((photo) => photo.src),
-      ]),
-      ...HOME.yinYang.images.map((photo) => photo.src),
-    ]);
+    // Only About renders through <Figure> (the one place captions show).
+    const rendered = new Set<string>([HOME.about.image.src]);
 
     const orphans = Object.keys(CAPTIONS).filter((key) => !rendered.has(key));
     expect(orphans.sort()).toEqual(Object.keys(PENDING_PHOTOS).sort());

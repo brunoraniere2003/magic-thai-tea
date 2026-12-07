@@ -4,7 +4,7 @@ import { SectionHeading } from "@/components/shared";
 import Image from "next/image";
 import { HOME } from "@/content/home";
 
-/** Ethan's story in his own words (spec 033 / R2). */
+/** Ethan's story in his own words (spec 039 R16), beside his tea room. */
 export function About() {
   const { about } = HOME;
 
@@ -13,12 +13,16 @@ export function About() {
       id="about"
       className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 sm:py-28"
     >
-      <div className="flex flex-col items-center gap-10 md:flex-row md:gap-16">
-        <Parallax speed={-6} className="w-full md:w-2/5">
-          <Figure image={about.image} sizes="(min-width: 768px) 35vw, 100vw" />
+      <div className="flex flex-col gap-10 md:flex-row-reverse md:items-center md:gap-16">
+        <Parallax speed={-6} className="w-full md:w-[45%]">
+          <Figure
+            image={about.image}
+            sizes="(min-width: 768px) 45vw, 100vw"
+            frameClassName="relative aspect-[3/2] w-full overflow-hidden rounded-sm"
+          />
         </Parallax>
 
-        <div className="w-full md:w-3/5">
+        <div className="w-full md:w-[55%]">
           {/* the shared cloud line (also on entertheteatemple.com), once per section at most */}
           <Image
             src="/images/cloud.svg"

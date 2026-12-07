@@ -11,7 +11,9 @@ describe("subscribe (one Tea List, on The Tea Temple)", () => {
 
     expect(result).toEqual({ ok: true });
     const [url, init] = fetchImpl.mock.calls[0];
-    expect(url).toBe("https://entertheteatemple.com/");
+    // The one Temple path its netlify.toml keeps alive once the rest of the
+    // domain 301s here (ADR 0020): a redirect would drop the POST body.
+    expect(url).toBe("https://entertheteatemple.com/tea-list");
     expect(init.mode).toBe("no-cors");
     expect(new URLSearchParams(init.body)).toEqual(
       new URLSearchParams({ "form-name": "tea-list", email: "jane@example.com", company: "" }),

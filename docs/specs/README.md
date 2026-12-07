@@ -45,6 +45,7 @@ Fluxo: escrever spec → **revisão do dono** → implementar em TDD → PR.
 | 036 | ethan-edita               | ✅ done                         | 035 · ADR 0018 (emenda) |
 | 037 | deploy-a-prova-de-falha   | ✅ done                         | 035, 036 |
 | 038 | endurecimento-vps         | ✅ done (pendências do dono em tasks) | 037 |
+| 039 | site-unico                | ✅ done (pendências do dono em blockers B22–B28) | ADR 0020 · ADR 0021 |
 
 > **Pivô (ADR 0009, 2026-06-26):** o produto vira **uma landing page** da marca **"The Red Flying Dragon"** (chá + tai chi), **sem Magic**. Descopa o mundo Magic e a estrutura multi-página (009, 012–014, 022, 023, 026, 027). Contato passa a usar **Resend** (ADR 0010, reverte §2). Premium no mobile passa a valer (ADR 0011, reverte ADR 0005). As novas specs **028** (LP) e **029** (premium mobile) estendem a 021.
 

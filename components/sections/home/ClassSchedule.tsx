@@ -54,16 +54,17 @@ export async function ClassSchedule() {
   const content = HOME.classesCalendar;
 
   return (
-    // Its own section near the end of the page (brief 2026-10-29): the weekly
-    // classes are for students, and sat in the way of team-event buyers.
+    // "Practice with me", below About (spec 039 R17): the weekly classes are
+    // for students, and stay out of the way of the three booking tracks.
     <section
       id="classes"
       className="mx-auto flex w-full max-w-4xl scroll-mt-24 flex-col gap-6 px-6 py-20 sm:py-28"
     >
       <div>
-        <h3 className="font-display text-2xl text-cream sm:text-3xl">
+        <p className="label">{content.eyebrow}</p>
+        <h2 className="mt-4 font-display text-3xl text-cream sm:text-4xl">
           {content.title}
-        </h3>
+        </h2>
         <p className="mt-3 max-w-2xl font-sans text-base leading-relaxed text-stone">
           {content.body}
         </p>
@@ -109,10 +110,10 @@ export async function ClassSchedule() {
           href={content.joinCta.href}
           target="_blank"
           rel="noopener noreferrer"
-          aria-label={`${content.joinCta.label} (opens in a new tab)`}
           className={buttonClasses("secondary", "self-start")}
         >
-          {content.joinCta.label} <span aria-hidden>↗</span>
+          {content.joinCta.label}
+          <span className="sr-only"> (opens in a new tab)</span>
         </a>
       </Reveal>
     </section>

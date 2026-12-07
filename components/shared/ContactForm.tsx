@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import PhoneInput from "react-phone-number-input";
 import flags from "react-phone-number-input/flags";
 import "react-phone-number-input/style.css";
@@ -8,6 +8,8 @@ import { SITE } from "@/content/site";
 import { HOME } from "@/content/home";
 import { buttonClasses } from "@/components/ui/Button";
 import { buildSmsHref } from "@/lib/contact/sms";
+import { CalLink } from "./CalLink";
+import { PRESET_EVENT } from "./PresetEventLink";
 import {
   EVENT_TYPES,
   validateContactForm,
@@ -84,6 +86,18 @@ export function ContactForm() {
   function update(field: keyof ContactValues, value: string) {
     setValues((prev) => ({ ...prev, [field]: value }));
   }
+
+  // "Plan your event" (and any other PresetEventLink) presets the event type.
+  useEffect(() => {
+    const onPreset = (event: Event) => {
+      const type = (event as CustomEvent<string>).detail;
+      if ((EVENT_TYPES as readonly string[]).includes(type)) {
+        setValues((prev) => ({ ...prev, eventType: type }));
+      }
+    };
+    window.addEventListener(PRESET_EVENT, onPreset);
+    return () => window.removeEventListener(PRESET_EVENT, onPreset);
+  }, []);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -259,7 +273,7 @@ export function ContactForm() {
             name="message"
             rows={4}
             autoComplete="off"
-            placeholder="What are you planning? A tasting, a class, a private event..."
+            placeholder="What are you planning? A retreat, a wedding, a class..."
             className={`${fieldClasses} min-h-28 resize-y`}
             value={values.message}
             onChange={(event) => update("message", event.target.value)}
@@ -304,15 +318,9 @@ export function ContactForm() {
           <span className="font-sans text-xs uppercase tracking-[0.3em] text-stone/80">
             Prefer to talk?
           </span>
-          <a
-            href={SITE.introCallUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Book a 15-min call (opens Cal.com in a new tab)"
-            className={buttonClasses("primary")}
-          >
-            Book a 15-min call <span aria-hidden>↗</span>
-          </a>
+          <CalLink href={SITE.cal.introCall} className={buttonClasses("primary")}>
+            Book a 15-min call
+          </CalLink>
         </div>
         {smsHref ? (
           <div className="flex flex-col items-center gap-2">

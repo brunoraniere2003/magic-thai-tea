@@ -1,43 +1,20 @@
 /**
  * Landing page copy for The Red Flying Dragon. English (US audience).
  *
- * Sections marked "handoff" started as copy transcribed from Ethan's
- * `redflyingdragondevhandoff.md` (8/20/26), archived in
- * `docs/specs/033-content-handoff-2026-08/source-handoff.md`. Since 2026-10-11
- * Ethan edits this file directly (spec 036): this file is the source of truth.
+ * Since 2026-12-07 (spec 039) this is the one site: the copy comes from
+ * Ethan's merge brief, archived in docs/specs/039-site-unico/source-brief.md.
+ * Lines marked "verbatim" are his final wording (ADR 0014): edit them only
+ * when he asks. Ethan edits this file directly (spec 036).
  *
- * 2026-10-11 refocus: the site is tea and tai chi only. Magic, the service
- * price list and the free/busy calendar are gone; private sessions are booked
- * on The Tea Temple (SITE.booking). Since 2026-10-27 the shop lives there too:
- * this site lists no prices at all.
+ * House rules for new copy: sentence case, first person, and say what
+ * something IS. The one negative on the site is the footer disclaimer
+ * (SITE.disclaimer). content/home.test.ts checks this.
  */
 import { SITE } from "./site";
 
 export interface HeroCta {
   label: string;
   href: string;
-}
-
-export interface HeroContent {
-  eyebrow: string;
-  /** Where Ethan works, shown under the eyebrow. */
-  region: string;
-  title: string;
-  subtitle: string;
-  /** The hero's one button. */
-  cta: HeroCta;
-  /** The second button: a private tasting on The Tea Temple (new tab). */
-  secondaryCta: HeroCta;
-  scrollCue: string;
-}
-
-/** Drawn emblems (webgl/cards/emblems.ts). */
-export type WorldSymbol = "tea" | "yinyang" | "taichi";
-
-export interface SectionIntro {
-  eyebrow: string;
-  title: string;
-  intro?: string;
 }
 
 export interface PracticeImage {
@@ -47,31 +24,105 @@ export interface PracticeImage {
   position?: "center" | "top";
 }
 
-/** One bookable practice, rendered as its own section (Tea, then Tai Chi). */
-export interface Practice {
-  key: "tea" | "taichi";
-  /** Anchor id, used by the nav and by in-page CTAs. */
-  id: string;
+export interface SectionIntro {
   eyebrow: string;
   title: string;
-  /** Handoff "short" line — the lead, next to the CTA. */
-  short: string;
-  /** Handoff "body copy". */
-  body: string;
-  formats: string[];
-  image: PracticeImage;
-  /** Extra real photos shown alongside the main one (small gallery strip). */
-  gallery: PracticeImage[];
-  cta: HeroCta;
+  intro?: string;
 }
 
-export interface YinYangContent {
+export interface HeroContent {
   eyebrow: string;
   title: string;
-  body: string;
+  subtitle: string;
   cta: HeroCta;
-  /** The two halves, shown side by side. */
-  images: [PracticeImage, PracticeImage];
+  /** The quiet text link for team buyers: "Planning for a team? Book a 15-min call". */
+  teamLink: HeroCta & { lead: string };
+  /** The page's one bold image: a tea setup, cropped wide. */
+  image: PracticeImage;
+}
+
+export interface LineageItem {
+  term: string;
+  text: string;
+}
+
+export interface LineageContent extends SectionIntro {
+  items: LineageItem[];
+  image: PracticeImage;
+  caption: string;
+}
+
+/** Which Cal.com event a "Pick a time" button opens (SITE.cal). */
+export type CalEvent = keyof typeof SITE.cal;
+
+export interface Tasting {
+  name: string;
+  length: string;
+  poured: string;
+  /** Whole group, US dollars. */
+  price: number;
+  cal: CalEvent;
+}
+
+export interface BookContent extends SectionIntro {
+  privateResidences: {
+    name: string;
+    meta: string[];
+    body: string;
+    tastings: Tasting[];
+    note: string;
+  };
+  executive: {
+    name: string;
+    meta: string;
+    body: string;
+    /** Shown after the terms that come from SITE.gathering. */
+    extraTerm: { figure: string; label: string };
+    cta: HeroCta;
+    after: string;
+  };
+  bespoke: {
+    name: string;
+    meta: string;
+    body: string;
+    price: string;
+    cta: HeroCta;
+    /** The contact form's event type, preset when the button is clicked. */
+    eventType: string;
+  };
+  virtual: {
+    name: string;
+    body: string;
+    cta: { label: string; cal: CalEvent };
+  };
+}
+
+export interface HowItWorksContent extends SectionIntro {
+  steps: string[];
+  policyTitle: string;
+  policy: string[];
+}
+
+/** Experience tags from the brief. Empty = not tagged yet (the tag is hidden). */
+export type ExperienceTag =
+  | "Private Residence"
+  | "Executive"
+  | "Event or Wedding"
+  | "Virtual"
+  | "Travel"
+  | "";
+
+export interface Testimonial {
+  quote: string;
+  name: string;
+  role?: string;
+  tag: ExperienceTag;
+}
+
+export interface TasteFirstContent {
+  title: string;
+  body: string;
+  links: HeroCta[];
 }
 
 export interface AboutContent {
@@ -81,85 +132,17 @@ export interface AboutContent {
   image: PracticeImage;
 }
 
-/** "Enter the Tea Temple": the invitation to book a private session. */
-/** One of the two ways to book. */
-export interface BookingDoor {
-  symbol: WorldSymbol;
+export interface CalendarContent {
   eyebrow: string;
   title: string;
   body: string;
-  /** An on-page anchor (#contact) or The Tea Temple (opens a new tab). */
-  cta: HeroCta;
+  /** The class times don't link anywhere; this is how someone joins. */
+  joinCta: HeroCta;
 }
 
-/** Team events (brief 2026-10-29): the corporate offer, with its own section. */
-export interface CorporateContent extends SectionIntro {
-  steps: { title: string; text: string }[];
-  cta: HeroCta;
-  /** Shown beside the offer, and left out of the reviews rail. */
-  featuredReviews: string[];
-}
-
-export interface DoorsContent extends SectionIntro {
-  doors: BookingDoor[];
-}
-
-export interface BookingPolicyItem {
-  label: string;
-  text: string;
-}
-
-export interface BookingPolicyContent {
-  title: string;
-  /** One line shown while the terms are collapsed. */
-  teaser: string;
-  items: BookingPolicyItem[];
-}
-
-export interface Review {
-  quote: string;
-  name: string;
-  role?: string;
-}
-
-/** How a channel previews itself on the card. */
-export interface ConnectPreview {
-  /** "letter" = drawn panel, "grid" = mini feed, "portrait" = one photo. */
-  kind: "letter" | "grid" | "portrait";
-  images: PracticeImage[];
-}
-
-export interface ConnectLink {
-  label: string;
-  value: string;
-  href: string;
-  note?: string;
-  preview: ConnectPreview;
-  /** Real third-party embed, when the platform allows one. */
-  embed?: {
-    url: string;
-    frameTitle: string;
-    /**
-     * True when the embed shows someone else's content while Ethan's is not
-     * available yet. The card labels it, so nobody reads it as his.
-     */
-    placeholder?: boolean;
-    /** Frame shape: the Instagram post is tall, a video is 16:9. */
-    ratio?: "video" | "portrait";
-    /**
-     * Pixels of the provider's own chrome to clip off the top. Instagram
-     * renders a white header we do not want on a dark page.
-     */
-    cropTop?: number;
-    /** Same idea for the provider chrome below the media (likes, caption). */
-    cropBottom?: number;
-  };
-}
-
-export interface ConnectContent {
-  eyebrow: string;
-  title: string;
-  links: ConnectLink[];
+export interface ContactContent extends SectionIntro {
+  /** Shown after a successful send, in Ethan's voice. */
+  successMessage: string;
 }
 
 export interface TeaListContent {
@@ -172,229 +155,258 @@ export interface TeaListContent {
   errorMessage: string;
 }
 
-/** One calendar embed (class schedule or free/busy availability). */
-export interface CalendarContent {
-  title: string;
-  body: string;
-  cta: string;
-  /** Accessible title for the iframe. */
-  frameTitle: string;
-  /** The class times don't link anywhere; this is how someone joins. */
-  joinCta: HeroCta;
+/** One Tea Starter Kit. Every field stays empty until Ethan sends it. */
+export interface StarterKit {
+  name: string;
+  includes: string;
+  /** e.g. "$85". Empty = the kit is not shown, even with the flag on. */
+  price: string;
+  /** /images/... path. Optional. */
+  photo: string;
+  /** A buy.stripe.com payment link. Empty = the kit is not shown. */
+  stripeUrl: string;
+  /** Optional "+ virtual session" price, e.g. "$150". */
+  virtualAddOnPrice: string;
 }
 
-export interface EventEntry {
-  title: string;
-  /** ISO date (YYYY-MM-DD) so it can be sorted and formatted. */
-  date: string;
-  location: string;
-  blurb: string;
-}
-
-export interface EventsContent {
-  eyebrow: string;
-  title: string;
-  /** Empty at launch (blocker B5): the section does not render. */
-  items: EventEntry[];
-}
-
-export interface ContactContent extends SectionIntro {
-  /** The line above the form; the link label points to The Tea Temple. */
-  templeNote: string;
-  templeLinkLabel: string;
-  /** Shown after a successful send, in Ethan's voice. */
-  successMessage: string;
-}
-
-/** "Take the tea home": the teas and teaware are sold on The Tea Temple. */
-export interface ShopLinkContent {
-  eyebrow: string;
-  title: string;
-  body: string;
-  cta: HeroCta;
+export interface StarterKitsContent extends SectionIntro {
+  /** Off until Ethan sends prices, photos and links (brief §4.10). */
+  enabled: boolean;
+  kits: StarterKit[];
 }
 
 export interface HomeContent {
   hero: HeroContent;
-  practices: Practice[];
-  yinYang: YinYangContent;
-  corporate: CorporateContent;
-  doors: DoorsContent;
-  bookingPolicy: BookingPolicyContent;
+  lineage: LineageContent;
+  book: BookContent;
+  howItWorks: HowItWorksContent;
+  testimonialsHeading: SectionIntro;
+  testimonials: Testimonial[];
+  tasteFirst: TasteFirstContent;
+  starterKits: StarterKitsContent;
   about: AboutContent;
-  reviewsHeading: SectionIntro;
-  reviews: Review[];
-  connect: ConnectContent;
-  teaList: TeaListContent;
   classesCalendar: CalendarContent;
-  events: EventsContent;
-  shop: ShopLinkContent;
   contact: ContactContent;
+  teaList: TeaListContent;
 }
 
 export const HOME: HomeContent = {
   hero: {
-    eyebrow: "Ethan Holtzman",
-    region: "Serving San Francisco, the Bay Area & beyond",
-    title: "The Red Flying Dragon",
+    eyebrow: "Ethan Holtzman · San Francisco & the Bay Area",
+    // verbatim
+    title: "Private & executive tea and movement immersion",
+    // verbatim
     subtitle:
-      "Tea & Tai Chi for teams and private groups. I bring a gongfu tea ceremony to your office or event in the Bay Area.",
-    cta: { label: "Plan a team event", href: "#corporate" },
-    secondaryCta: { label: "Book a private tasting", href: SITE.tastingUrl },
-    scrollCue: "Scroll to enter",
+      "Taiwanese gongfu tea and Yang 37 Tai Chi from a Taipei-trained practitioner. I bring the full ceremony to your home, office or retreat. You leave calmer, sharper, and with a practice you keep.",
+    cta: { label: "Pick a time", href: "#book" },
+    teamLink: {
+      lead: "Planning for a team?",
+      label: "Book a 15-min call",
+      href: SITE.cal.introCall,
+    },
+    image: {
+      src: "/images/hero-ethan-tea.jpg",
+      alt: "Ethan pouring tea from a gaiwan over a gongfu tray set with small cups, a glass pitcher and a cast-iron teapot",
+    },
   },
 
-
-  // handoff — Tea Ceremony / Tai Chi (tightened 2026-10-11)
-  practices: [
-    {
-      key: "tea",
-      id: "tea-ceremony",
-      eyebrow: "The Chinese art of tea",
-      title: "Tea Ceremony",
-      short:
-        "Gongfu cha: the art of tea, done slowly. Small clay vessels, patient steepings, full attention.",
-      body: "It's Taiwan's tradition of “tea made with skill”: high-mountain oolongs steeped again and again, each pour a little different from the last. I guide you through the whole ritual, the smell of the leaf, the sound of the pour, the way the taste opens over rounds. No tea knowledge required. Just come and taste.",
-      formats: ["Intimate tasting", "Group session", "Private event"],
-      image: {
-        src: "/images/tea/tea-ceremony-fire.jpg",
-        alt: "Ethan Holtzman seated at a tea ceremony in a red silk jacket, warm light around him",
+  lineage: {
+    eyebrow: "Why me",
+    title: "Where my practice comes from",
+    // Brief §4.2, checked against the old About: no conflicts. Items 3 and 4
+    // were split into term + line for the list; the wording is his.
+    items: [
+      {
+        term: "5th-generation Yang 37 Tai Chi",
+        text: 'Yang-style Tai Chi is one of the main family lineages of the art. "5th generation" means I learned it in an unbroken teacher-to-student line. Trained in Taipei under my teacher, Sifu Chen.',
       },
-      gallery: [
+      {
+        term: "4th-generation Whooping White Crane",
+        text: "A Southern Chinese martial art from Fujian, learned from the same teacher.",
+      },
+      {
+        term: "Gongfu tea apprentice",
+        text: "Trained in Taiwan and Los Angeles. I work directly with growers and importers of high-mountain Taiwanese oolong.",
+      },
+      {
+        term: "East Asian Studies",
+        text: "A background that lets me explain the history and culture behind every cup, not just pour it.",
+      },
+    ],
+    image: {
+      src: "/images/tai-chi/master-and-ethan.jpg",
+      alt: "Ethan Holtzman with his Tai Chi and White Crane teacher, Sifu Chen, in Taipei",
+    },
+    caption: "With my teacher, Sifu Chen, in Taipei",
+  },
+
+  book: {
+    eyebrow: "Book",
+    title: "Three ways to book",
+    // verbatim
+    intro:
+      "I bring the entire ceremonial setup, rare teas and instruction to you. Nothing for you to plan.",
+    privateResidences: {
+      name: "Private residences",
+      meta: ["1–5 guests", "At my tea room in SF or your home", "Tai Chi optional"],
+      // verbatim
+      body: "A gongfu tea ceremony at home, for you and up to four guests. An hour of real stillness that leaves your attention sharper for the rest of the week.",
+      tastings: [
+        { name: "Quiet Cup", length: "45 min", poured: "One oolong", price: 130, cal: "quietCup" },
         {
-          src: "/images/tea/tea-friends-smiling.jpg",
-          alt: "A group of friends smiling together during a tea tasting",
+          name: "Settle In",
+          length: "90 min",
+          poured: "Two oolongs, plus 15g of tea to take home",
+          price: 220,
+          cal: "settleIn",
         },
         {
-          src: "/images/tea/tea-spread-overhead.jpg",
-          alt: "An overhead view of a full gongfu tea spread with cups, pots, and food",
-          position: "top",
-        },
-        {
-          src: "/images/tea/tea-pouring-smiling.jpg",
-          alt: "Ethan Holtzman smiling while pouring tea for guests during a ceremony",
+          name: "The Full Temple",
+          length: "2 hrs",
+          poured: "Unlimited oolongs, rare ones included, plus 15g to take home",
+          price: 320,
+          cal: "fullTemple",
         },
       ],
-      cta: { label: "Book a tea session", href: SITE.booking.url },
+      note: "Prices are for your whole group. Tea snacks are always on the table.",
+    },
+    executive: {
+      name: "Executive retreats",
+      meta: "Teams and offsites, 6+ guests",
+      // verbatim
+      body: "A high-trust alternative to the usual team dinner or golf day. Shared stillness, guided Tai Chi and rare oolongs break down status barriers and keep a team aligned long after the retreat ends.",
+      extraTerm: { figure: "Tai Chi", label: "optional" },
+      cta: { label: "Book a 15-min call", href: SITE.cal.introCall },
+      after: "Then I send a written proposal.",
+    },
+    bespoke: {
+      name: "Bespoke events",
+      meta: "Weddings, milestone dinners, venue residencies",
+      // verbatim
+      body: "A grounding ritual your guests will talk about for years, paired with rare single-origin teas they can't simply buy online.",
+      price: "Quoted per event.",
+      cta: { label: "Plan your event", href: "#contact" },
+      eventType: "Bespoke Event / Wedding",
+    },
+    virtual: {
+      name: "Virtual sessions",
+      // verbatim
+      body: "From anywhere: a private video session of 1–2 hours, with a tasting set mailed ahead so we brew the same tea. $210 for up to 5 screens. Book at least 7 days ahead so your tea arrives in time.",
+      cta: { label: "Pick a time", cal: "virtual" },
+    },
+  },
+
+  howItWorks: {
+    eyebrow: "How it works",
+    title: "How booking works",
+    // verbatim
+    steps: [
+      "Pick a time that works for you.",
+      "Pay securely to confirm.",
+      "I arrive with everything. Blankets and pillows provided for a comfortable rest.",
+    ],
+    policyTitle: "Booking policy",
+    // verbatim
+    policy: [
+      "Cancel 72 hours or more ahead for a full refund.",
+      "Inside 72 hours, you get one free reschedule.",
+      "Missed sessions are non-refundable.",
+      "For locations beyond 15 miles of San Francisco, a travel fee of $25 plus $1 per mile applies.",
+      "Everyone is welcome; tea knowledge is optional.",
+    ],
+  },
+
+  testimonialsHeading: {
+    eyebrow: "Reviews",
+    title: "In their words",
+  },
+
+  // Add a new one by copying a block. Tags: "Private Residence", "Executive",
+  // "Event or Wedding", "Virtual", "Travel", or "" to leave it untagged.
+  testimonials: [
+    {
+      quote:
+        "Working with Ethan was delightful from beginning to end. He was calm, charismatic, and completely in tune with our guests. The ceremony was educational and entertaining, the tea itself was delicious, and the whole evening flew by. I will absolutely work with him again.",
+      name: "Cathy Cao",
+      role: "Founder",
+      tag: "Executive",
     },
     {
-      key: "taichi",
-      id: "tai-chi",
-      eyebrow: "Tai chi chuan",
-      title: "Tai Chi",
-      short:
-        "An internal martial art: soft on the outside, powerful underneath, moved by breath and cultivated inner energy.",
-      body: "I teach the Yang-style forms passed down by my teacher, Sifu Chen, in Taipei. Slow, deliberate movement that builds balance, root, and a calm nervous system. Some call it moving meditation. I call it strength that doesn't announce itself.",
-      formats: ["Private lesson", "Small group", "Event performance"],
-      image: {
-        src: "/images/tai-chi/tai-chi-teaching.jpg",
-        alt: "Ethan Holtzman teaching a tai chi stance to a student outdoors",
-      },
-      gallery: [
-        {
-          src: "/images/tai-chi/tai-chi-teaching-2.jpg",
-          alt: "Ethan Holtzman guiding a student through a tai chi movement",
-        },
-        {
-          src: "/images/tai-chi/master-and-ethan.jpg",
-          alt: "Ethan Holtzman with Master Sifu Chen, his Tai Chi and White Crane teacher, in Taipei",
-        },
-        // NOTE (blocker: photo needed from Ethan). The handoff's 4th starter
-        // caption, "Golden Rooster Stands on One Leg", is written and correct in
-        // content/captions.ts but reaches no <figcaption>, because it is keyed
-        // to /images/worlds/taichi.jpg - a WebGL deck texture that is a stock
-        // placeholder of a hand holding a phone. Hanging a posture caption on
-        // that photo would caption a lie, so the slot stays empty until Ethan
-        // sends a frame that actually shows the posture; then add it here and
-        // rekey the caption to the new path. Tracked by the pending-photo list
-        // in content/captions.test.ts.
-      ],
-      cta: { label: "Begin your practice", href: "#contact" },
+      quote:
+        "Ethan creates a warm, intimate atmosphere from the first moment. His knowledge of tea runs deep, and he shares it with genuine passion and humor. Two hours passed like twenty minutes.",
+      name: "Lucy Shen",
+      role: "Brand Marketing Manager",
+      tag: "Executive",
+    },
+    {
+      quote:
+        "Ethan is charismatic and creates such a warm, inviting space to connect and drink delicious tea. It is an experience unlike anything else.",
+      name: "Sydney Devlin",
+      role: "Social Media Manager",
+      tag: "",
+    },
+    {
+      quote:
+        "You will never forget your night with Ethan. He evokes every sense, touch, smell, taste, sight. You need to experience it to believe it.",
+      name: "Doug Richard",
+      role: "Brand Designer",
+      tag: "",
+    },
+    {
+      quote:
+        "What made Ethan's tea ceremony so extraordinary was his warmth and engaging personality. Every cup became a truly memorable experience, filled with laughter, thoughtful conversation, and quiet appreciation.",
+      name: "Dana",
+      tag: "",
+    },
+    {
+      quote:
+        "Ethan gives a meticulous and mesmerizing tea ceremony. I learned so much about tea and how preparation affects the taste. He is funny, engaging, and happy to answer every question.",
+      name: "Mary T.",
+      tag: "",
     },
   ],
 
-  // handoff — Yin & Yang (Combined)
-  yinYang: {
-    eyebrow: "Tea + Tai Chi",
-    title: "Yin & Yang",
-    body: "Tea slows you down. Tai Chi grounds you. Together, they're a full evening of stillness and motion, a ceremony for the body and the senses, shaped around your space and your group.",
-    cta: { label: "Plan the full evening", href: "#contact" },
-    images: [
-      {
-        src: "/images/tea/tea-spread-overhead.jpg",
-        alt: "A full gongfu tea spread seen from above, cups and pots laid out",
-        position: "top",
-      },
-      {
-        src: "/images/tai-chi/tai-chi-teaching-2.jpg",
-        alt: "Ethan Holtzman guiding a student through a tai chi movement outdoors",
-      },
+  tasteFirst: {
+    title: "Taste it first.",
+    // verbatim
+    body: "Sit in on a free session anytime: steep along with me on Instagram, or pull up a chair at The Third Steep.",
+    links: [
+      { label: "Watch on Instagram", href: SITE.social.instagram },
+      { label: "Watch The Third Steep", href: SITE.social.thirdSteep },
     ],
   },
 
-  // Team events (brief 2026-10-29). The price, minimum and length come from
-  // SITE.gathering, shared with The Tea Temple's #gatherings.
-  corporate: {
-    eyebrow: "For teams",
-    title: "Tea for your team.",
-    intro:
-      "I bring a gongfu tea ceremony, with Tai Chi if you like, to your office, offsite, or client event anywhere in the Bay Area.",
-    steps: [
+  // Hidden until Ethan switches `enabled` on (brief §4.10). A kit shows only
+  // once it has a price and a Stripe link.
+  starterKits: {
+    enabled: false,
+    eyebrow: "Take the practice home",
+    title: "Tea starter kits",
+    kits: [
       {
-        title: "Inquire",
-        text: "Tell me the date, the place, and roughly how many guests.",
+        name: "The Daily Practice Kit",
+        includes: "A teaware set, curated teas and a brewing card.",
+        price: "",
+        photo: "",
+        stripeUrl: "",
+        virtualAddOnPrice: "",
       },
       {
-        title: "15-minute call",
-        text: "We talk through the room, the group, and what you want them to leave with.",
+        name: "The Lineage Kit",
+        includes: "The premium vessels and bottles I brew with, plus teas.",
+        price: "",
+        photo: "",
+        stripeUrl: "",
+        virtualAddOnPrice: "",
       },
       {
-        title: "Proposal",
-        text: "You get a written plan and a quote to approve. Then I bring the tea.",
-      },
-    ],
-    cta: { label: "Plan a team event", href: "#contact" },
-    featuredReviews: ["Cathy Cao", "Lucy Shen"],
-  },
-
-  // Two ways to book (brief 2026-10-20): gatherings come through the contact
-  // form; intimate and online sessions are booked on The Tea Temple.
-  doors: {
-    eyebrow: "Book",
-    title: "Two ways in.",
-    doors: [
-      {
-        symbol: "yinyang",
-        eyebrow: "Gatherings",
-        title: "Events & residencies",
-        body: "Weddings, private parties, venue residencies, and Tea + Tai Chi evenings.",
-        cta: { label: "Book me", href: "#contact" },
-      },
-      {
-        symbol: "tea",
-        eyebrow: "1 to 5 guests",
-        title: "Intimate sessions",
-        body: "Intimate tastings for 1-5 guests, online tea consultations, and virtual tea space holding.",
-        cta: { label: "Book an intimate session", href: SITE.booking.url },
-      },
-    ],
-  },
-
-  bookingPolicy: {
-    title: "Booking policy",
-    teaser: "Paid in full when the date is confirmed",
-    items: [
-      {
-        label: "Payment",
-        text: "The full amount is charged when the booking is confirmed, not a deposit. Ethan sends a secure payment link once your date and details are set.",
-      },
-      {
-        label: "Cancellation",
-        text: "Full refund if cancelled 72+ hours out. Inside 72 hours: one free reschedule, no refund. No-shows forfeit the full payment.",
-      },
-      {
-        label: "Weather (outdoor Tai Chi)",
-        text: "Host's call, reschedule at no cost.",
+        name: "The Turnkey Kit",
+        includes:
+          "Everything from zero: kettle, gaiwan, cups, tea tray and teas, with a virtual session included.",
+        price: "",
+        photo: "",
+        stripeUrl: "",
+        virtualAddOnPrice: "",
       },
     ],
   },
@@ -402,174 +414,46 @@ export const HOME: HomeContent = {
   about: {
     eyebrow: "About",
     title: "About Ethan",
+    // verbatim
     paragraphs: [
-      "I trained as a gongfu tea apprentice in Taiwan and Los Angeles, learning the ceremony leaf by leaf, steep by steep. Today I work with growers and importers to bring those teas home to San Francisco.",
-      "In Taipei I trained under my teacher, Sifu Chen: Yang 37 Tai Chi as a 5th-generation practitioner, and Whooping White Crane as a 4th. Both are internal arts, built on breath, root, and quiet inner strength.",
-      "Two practices, one thread: helping people slow down, come back into their bodies, and feel something real, whether it's a form moving through stillness or a tea opening over six steepings. Come find out for yourself.",
+      "I'm Ethan Holtzman, a 5th-generation Yang 37 Tai Chi and 4th-generation Whooping White Crane practitioner. I trained in Taipei under my teacher, Sifu Chen, apprenticed in gongfu tea in Taiwan and Los Angeles, and studied East Asian Studies.",
+      "I didn't come to this as a hobby. For a long time my body and my emotions felt out of sync, and peace was hard to find. Tai Chi was the first thing that helped, and martial arts led me to tea. When I brought the two together, I found contentment, community, and a practice I can come back to anywhere.",
+      "Now I get to watch the same thing happen for other people: guests who tear up mid-session because they haven't felt that calm in years. That's why I do this. Heal myself first, then share what worked.",
     ],
     image: {
-      src: "/images/hero-ethan-tea.jpg",
-      alt: "Portrait of Ethan Holtzman pouring tea",
+      src: "/images/tea/tea-room.jpg",
+      alt: "Ethan's tea room in San Francisco: woven lanterns over a wooden tea table set with clay teapots and cups, a cushioned chair and pillows",
     },
   },
 
-  reviewsHeading: {
-    eyebrow: "What people feel",
-    title: "Don't take our word for it.",
-  },
-
-  reviews: [
-    {
-      quote:
-        "Working with Ethan was delightful from beginning to end. He was calm, charismatic, and completely in tune with our guests. The ceremony was educational and entertaining, the tea itself was delicious, and the whole evening flew by. I will absolutely work with him again.",
-      name: "Cathy Cao",
-      role: "Founder",
-    },
-    {
-      quote:
-        "Ethan creates a warm, intimate atmosphere from the first moment. His knowledge of tea runs deep, and he shares it with genuine passion and humor. Two hours passed like twenty minutes.",
-      name: "Lucy Shen",
-      role: "Brand Marketing Manager",
-    },
-    {
-      quote:
-        "Ethan is charismatic and creates such a warm, inviting space to connect and drink delicious tea. It is an experience unlike anything else.",
-      name: "Sydney Devlin",
-      role: "Social Media Manager",
-    },
-    {
-      quote:
-        "You will never forget your night with Ethan. He evokes every sense, touch, smell, taste, sight. You need to experience it to believe it.",
-      name: "Doug Richard",
-      role: "Brand Designer",
-    },
-    {
-      quote:
-        "What made Ethan's tea ceremony so extraordinary was his warmth and engaging personality. Every cup became a truly memorable experience, filled with laughter, thoughtful conversation, and quiet appreciation.",
-      name: "Dana",
-    },
-    {
-      quote:
-        "Ethan gives a meticulous and mesmerizing tea ceremony. I learned so much about tea and how preparation affects the taste. He is funny, engaging, and happy to answer every question.",
-      name: "Mary T.",
-    },
-  ],
-
-  // handoff — Connect
-  connect: {
-    eyebrow: "Connect",
-    title: "Find me elsewhere",
-    links: [
-      {
-        label: "Email",
-        value: "flyingdragontea@gmail.com",
-        href: "mailto:flyingdragontea@gmail.com",
-        note: "write to Ethan directly",
-        // Drawn, not photographed: an inbox has no photo, and the seal keeps
-        // the card in the same gold line-art family as the rest of the page.
-        preview: { kind: "letter", images: [] },
-      },
-      {
-        label: "Instagram",
-        value: "@theredflyingdragon",
-        href: "https://www.instagram.com/theredflyingdragon",
-        note: "tea and Tai Chi, behind the scenes",
-        // Instagram has no profile embed (Meta only exposes single posts, and
-        // the profile page is login-walled). So the card embeds a real post
-        // from the account and links out to the profile.
-        embed: {
-          url: "https://www.instagram.com/p/DWncQMrDiLr/embed",
-          frameTitle: "Instagram post from @theredflyingdragon",
-          ratio: "portrait",
-          cropTop: 56,
-          cropBottom: 140,
-        },
-        preview: {
-          kind: "grid",
-          images: [
-            {
-              src: "/images/tea/tea-spread-overhead.jpg",
-              alt: "A gongfu tea spread seen from above",
-              position: "top",
-            },
-            {
-              src: "/images/tai-chi/tai-chi-teaching-2.jpg",
-              alt: "Ethan guiding a student through a tai chi movement",
-            },
-            {
-              src: "/images/tea/tea-friends-smiling.jpg",
-              alt: "Friends smiling together during a tea tasting",
-            },
-          ],
-        },
-      },
-      {
-        label: "Podcast",
-        value: "The Third Steep",
-        // The guest intake form (2026-10-29), in place of the episode player.
-        href: "https://forms.gle/XpMsct5TxJ4aDL8b6",
-        note: "Want to be a guest? Fill out the intake form.",
-        preview: {
-          kind: "portrait",
-          images: [
-            {
-              src: "/images/tea/tea-ceremony-fire.jpg",
-              alt: "Ethan seated at a tea ceremony in warm light",
-              position: "top",
-            },
-          ],
-        },
-      },
-    ],
-  },
-
-  // handoff — Join the Tea List
-  teaList: {
-    eyebrow: "Newsletter",
-    title: "Join the Tea List",
-    body: "Upcoming ceremonies, Tai Chi sessions, and the occasional limited release, straight to your inbox. No spam, just the good stuff.",
-    emailLabel: "Email",
-    buttonLabel: "Join the list",
-    successMessage: "You're on the list. Watch your inbox.",
-    errorMessage: "Something went wrong. Please try again in a moment.",
-  },
-
-  // handoff — public Tai Chi class schedule (drawn from the calendar feed)
+  // Public Tai Chi class schedule, drawn from the calendar feed.
   classesCalendar: {
+    eyebrow: "Practice with me",
     title: "Upcoming Tai Chi Sessions",
     body: "Regular sessions, open to join. Dates, times, and locations below.",
-    cta: "View the schedule",
-    frameTitle: "Tai Chi class schedule calendar",
     joinCta: {
       label: "Ask to join a class",
       href: "https://sites.google.com/view/armbridge-tai-chi/",
     },
   },
 
-  // handoff — Contact / Events. Empty at launch (blocker B5).
-  events: {
-    eyebrow: "What's next",
-    title: "Upcoming Events",
-    items: [],
-  },
-
-  // The shop moved to The Tea Temple (2026-10-27), the only site with prices.
-  shop: {
-    eyebrow: "Shop",
-    title: "Take the tea home",
-    body: "The teas Ethan pours and the glass teaware he pours them with are sold at The Tea Temple.",
-    cta: { label: "Shop tea and teaware", href: SITE.shopUrl },
-  },
-
   contact: {
     eyebrow: "Get in touch",
     title: "Talk to Ethan.",
     intro:
-      "Planning an event, a Tai Chi class, or a tea evening for your team? Tell Ethan what you have in mind and he will reply personally.",
-    templeNote:
-      "Planning something for 6 or more guests? Tell me about it here. Hosting 1-5 guests, or want an online session?",
-    templeLinkLabel: "Book at The Tea Temple",
+      "Planning a retreat, a wedding, a Tai Chi class or something of your own? Tell me what you have in mind and I'll reply personally within a day.",
     successMessage:
       "Thank you. Ethan is getting the water boiling to 195° as we speak. You'll hear back within a day.",
+  },
+
+  // The deploy check and docs look for this title: keep "Join the Tea List".
+  teaList: {
+    eyebrow: "Newsletter",
+    title: "Join the Tea List",
+    body: "Upcoming ceremonies, Tai Chi sessions, and the occasional limited release, straight to your inbox. Only the good stuff.",
+    emailLabel: "Email",
+    buttonLabel: "Join the list",
+    successMessage: "You're on the list. Watch your inbox.",
+    errorMessage: "Something went wrong. Please try again in a moment.",
   },
 };

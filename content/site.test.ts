@@ -5,8 +5,6 @@ describe("SITE content", () => {
   it("exposes the required top-level fields", () => {
     expect(SITE.name).toBeTruthy();
     expect(SITE.tagline).toBeTruthy();
-    expect(Array.isArray(SITE.nav)).toBe(true);
-    expect(SITE.nav.length).toBeGreaterThan(0);
     expect(SITE.contact.email).toMatch(/^\S+@\S+\.\S+$/);
     expect(SITE.contact.sms).toBeTruthy();
     expect(SITE.seo.title).toBeTruthy();
@@ -14,25 +12,32 @@ describe("SITE content", () => {
     expect(SITE.seo.url).toContain("theredflyingdragon.com");
   });
 
-  it("uses in-page anchors for every nav and menu item, except the shop", () => {
-    for (const item of [...SITE.nav, ...SITE.menu]) {
-      expect(item.label).toBeTruthy();
-      expect(item.href.startsWith("#") || item.href === SITE.shopUrl).toBe(true);
+  it("has five in-page links and a persistent Pick a time (spec 039 R22)", () => {
+    expect(SITE.nav.map((item) => item.href)).toEqual([
+      "#book",
+      "#lineage",
+      "#testimonials",
+      "#about",
+      "#contact",
+    ]);
+    expect(SITE.headerCta).toEqual({ label: "Pick a time", href: "#book" });
+  });
+
+  it("books everything on Cal.com", () => {
+    for (const url of Object.values(SITE.cal)) {
+      expect(url).toMatch(/^https:\/\/cal\.com\/redflyingdragon\/[\w-]+/);
     }
   });
 
-  it("sends the shop to The Tea Temple", () => {
-    expect(SITE.shopUrl).toBe("https://entertheteatemple.com/#shop");
+  it("keeps the team price the Tea Temple's check compares", () => {
+    expect(SITE.gathering).toEqual({ perGuest: 125, minGuests: 6, hours: 2 });
   });
 
-  it("keeps the header short and lists every header link in the menu", () => {
-    expect(SITE.nav.length).toBeLessThanOrEqual(6);
-    const menu = new Set(SITE.menu.map((item) => item.href));
-    for (const item of SITE.nav) expect(menu.has(item.href)).toBe(true);
+  it("posts the Tea List to the one Netlify form", () => {
+    expect(SITE.newsletter.formName).toBe("tea-list");
   });
 
-  it("books private sessions on the Tea Temple", () => {
-    expect(SITE.booking.url).toMatch(/^https:\/\/entertheteatemple\.com\//);
-    expect(SITE.booking.cta).toBeTruthy();
+  it("links every platform over https", () => {
+    for (const url of Object.values(SITE.social)) expect(url).toMatch(/^https:\/\//);
   });
 });

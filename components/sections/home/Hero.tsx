@@ -1,59 +1,65 @@
-"use client";
-
-import dynamic from "next/dynamic";
-import { HeroContent } from "./HeroContent";
-import { HeroPoster } from "./HeroPoster";
-import { shouldAnimateHero } from "./heroMode";
-import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
-import { useDeviceTier } from "@/lib/hooks/useDeviceTier";
-import { useWebGLSupported } from "@/lib/hooks/useWebGLSupported";
-import { useIsMobile } from "@/lib/hooks/useIsMobile";
-import { useDriveProgress } from "@/webgl/core/useDriveProgress";
-
-// The animated layer never renders on the server (browser-only APIs). The
-// mobile fire (HeroDragonFire) is intentionally NOT imported here while the
-// mobile-perf test (spec 053) is in flight; restore it from git history when
-// re-enabling the mobile hero animation.
-const HeroCanvas = dynamic(
-  () => import("./HeroCanvas").then((m) => m.HeroCanvas),
-  { ssr: false },
-);
+import Image from "next/image";
+import { AnchorLink } from "@/components/shared/AnchorLink";
+import { CalLink } from "@/components/shared/CalLink";
+import { buttonClasses } from "@/components/ui/Button";
+import { HOME } from "@/content/home";
 
 /**
- * Hero orchestrator. Content and poster are server-rendered (instant). On a
- * capable device we layer an animation: the reactive fluid on desktop, or, on
- * phones (spec 037), the fire that SWEEPS in lines toward each line of hero copy
- * as you scroll.
- *
- * In write mode the section is taller than the viewport and its inner layer is
- * `sticky`, so the hero stays LOCKED on screen while the scroll drives the
- * sweep (this sticky trick works with Lenis, unlike a ScrollTrigger pin). The
- * page only moves on past the hero once the sweep is finished.
+ * The hero (spec 039 R4): the offer in large type, then the page's one bold
+ * move, a tea setup in a full-bleed cinemascope band between two brass rules.
+ * Server-rendered; the photo is the LCP image, so it loads with priority.
  */
 export function Hero() {
-  const reducedMotion = useReducedMotion();
-  const tier = useDeviceTier();
-  const webglSupported = useWebGLSupported();
-  const isMobile = useIsMobile();
-
-  const animate = shouldAnimateHero({ tier, reducedMotion, webglSupported });
-  // Mobile hero is STATIC for the perf test (spec 053): no fire animation, no
-  // scroll lock, just the poster + content. Desktop keeps the reactive fluid.
-  const animateDesktop = animate && !isMobile;
-
-  const { triggerRef, progressRef } = useDriveProgress<HTMLElement>({
-    start: "top top",
-    end: "+=80%",
-  });
-  void progressRef; // hero fire (which read it) is disabled on mobile for now
+  const { eyebrow, title, subtitle, cta, teamLink, image } = HOME.hero;
 
   return (
-    <section ref={triggerRef} className="relative min-h-screen">
-      <div className="sticky top-0 flex h-screen flex-col overflow-hidden">
-        <HeroPoster />
-        {animateDesktop ? <HeroCanvas /> : null}
-        <HeroContent />
+    <section id="top" className="relative pt-28 sm:pt-36">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
+        <div>
+          <p className="label text-gold">{eyebrow}</p>
+          <h1 className="mt-5 max-w-[15ch] text-balance font-display text-[2.6rem] font-light leading-[1.02] tracking-[-0.015em] text-cream sm:text-6xl lg:text-[5.25rem]">
+            {title}
+          </h1>
+        </div>
+        <div className="flex flex-col gap-6 lg:pb-3">
+          <p className="max-w-md font-sans text-base leading-relaxed text-stone sm:text-lg">
+            {subtitle}
+          </p>
+          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
+            <AnchorLink href={cta.href} className={buttonClasses("primary", "px-10")}>
+              {cta.label}
+            </AnchorLink>
+            <p className="font-sans text-sm text-stone">
+              {teamLink.lead}{" "}
+              <CalLink
+                href={teamLink.href}
+                className="text-jade underline decoration-jade/40 underline-offset-4 transition-colors hover:decoration-jade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade"
+              >
+                {teamLink.label}
+              </CalLink>
+            </p>
+          </div>
+        </div>
       </div>
+
+      {/* The bold move: one wide film still, edge to edge. */}
+      <figure className="relative mt-12 border-y border-gold/35 sm:mt-16">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink sm:aspect-[2/1] lg:aspect-[2.39/1]">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[50%_60%] sm:object-[50%_88%]"
+          />
+          <div aria-hidden className="hero-steam" />
+        </div>
+        <figcaption className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-3">
+          <span className="label">Gongfu tea · Yang 37 Tai Chi</span>
+          <span className="label hidden sm:inline">Taipei-trained · San Francisco</span>
+        </figcaption>
+      </figure>
     </section>
   );
 }

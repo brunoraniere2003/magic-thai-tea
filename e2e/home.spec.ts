@@ -1,27 +1,74 @@
 import { test, expect } from "@playwright/test";
 import { HOME } from "../content/home";
+import { SITE } from "../content/site";
 
 // Under reduced motion every section is at its final (visible) state, so this
-// verifies the LP's content and conversion path independent of animation.
-test("home renders the hero's Book me button and the conversion path", async ({
-  page,
-}) => {
+// verifies the page's content and booking path independent of animation.
+test("the hero leads to the booking section and teams to a 15-min call", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
-  // The hero: team events first, a private tasting on The Tea Temple second.
-  await expect(
-    page.getByRole("link", { name: HOME.hero.cta.label, exact: true }).first(),
-  ).toHaveAttribute("href", "#corporate");
-  await expect(
-    page.getByRole("link", { name: new RegExp(HOME.hero.secondaryCta.label) }).first(),
-  ).toHaveAttribute("href", "https://entertheteatemple.com/#book");
+  const hero = page.locator("#top");
+  await expect(hero.getByRole("link", { name: HOME.hero.cta.label, exact: true })).toHaveAttribute(
+    "href",
+    "#book",
+  );
+  await expect(hero.getByRole("link", { name: /Book a 15-min call/ })).toHaveAttribute(
+    "href",
+    SITE.cal.introCall,
+  );
 
   // Conversion: contact form + the always-present text option.
-  await expect(
-    page.getByRole("button", { name: /send message/i }),
-  ).toBeVisible();
-  await expect(
-    page.getByRole("link", { name: /text ethan/i }).first(),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /send message/i })).toBeVisible();
+  await expect(page.getByRole("link", { name: /text ethan/i }).first()).toBeVisible();
+});
+
+test("every Pick a time in the booking section books on Cal.com", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const picks = page.locator("#book").getByRole("link", { name: /^Pick a time/ });
+  // Three tastings and the virtual session.
+  await expect(picks).toHaveCount(4);
+  for (const link of await picks.all()) {
+    await expect(link).toHaveAttribute("href", /^https:\/\/cal\.com\/redflyingdragon\//);
+  }
+  await expect(page.locator("#book")).toContainText(`$${SITE.gathering.perGuest}`);
+});
+
+test("Plan your event opens the contact form with the event type chosen", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  // The preset is set by React; wait until the page is live.
+  await page.waitForLoadState("networkidle");
+
+  await page.locator("#book").getByRole("link", { name: HOME.book.bespoke.cta.label }).click();
+  await expect(page.locator("#contact").getByLabel("Event type")).toHaveValue(
+    HOME.book.bespoke.eventType,
+  );
+});
+
+test("the reviews slider moves with its arrows and the keyboard", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+
+  const section = page.locator("#testimonials");
+  const track = section.getByRole("list", { name: /Reviews/ });
+  await expect(track.getByRole("listitem")).toHaveCount(HOME.testimonials.length);
+  const scrollLeft = () => track.evaluate((el) => el.scrollLeft);
+
+  // Desktop shows the arrows beside the heading, phones under the cards.
+  const previous = section.getByRole("button", { name: "Previous review" }).locator("visible=true");
+  const next = section.getByRole("button", { name: "Next review" }).locator("visible=true");
+  await expect(previous).toBeDisabled();
+  await next.click();
+  await expect.poll(scrollLeft).toBeGreaterThan(0);
+  await expect(previous).toBeEnabled();
+
+  await previous.click();
+  await expect.poll(scrollLeft).toBe(0);
+  await track.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect.poll(scrollLeft).toBeGreaterThan(0);
 });

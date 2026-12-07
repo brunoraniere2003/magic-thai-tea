@@ -9,7 +9,7 @@ test("tea list accepts a signup and confirms it", async ({ page }) => {
   // Stub The Tea Temple's list so the test is hermetic (no real signup), and
   // check what would have been sent.
   let sent = "";
-  await page.route("https://entertheteatemple.com/", (route) => {
+  await page.route(SITE.newsletter.url, (route) => {
     sent = route.request().postData() ?? "";
     return route.fulfill({ status: 200, body: "" });
   });
@@ -40,81 +40,58 @@ test("tea list refuses a malformed email and asks again", async ({ page }) => {
   await expect(page.getByText("Please enter a valid email.")).toBeVisible();
 });
 
-test("the page carries the handoff sections in order", async ({ page }) => {
+test("the page carries the sections in the brief's order", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  // Typing before React hydrates is lost; wait until the page is live.
-  await page.waitForLoadState("networkidle");
 
   const ids = await page.$$eval("main > section[id]", (sections) =>
     sections.map((section) => section.id),
   );
 
-  // Order from the brief of 2026-10-29. Events are absent until Ethan sends
-  // them (B5).
+  // Spec 039 R1. The starter kits ("kits") stay hidden until Ethan fills them in.
   expect(ids).toEqual([
-    "corporate",
-    "about",
+    "top",
+    "lineage",
     "book",
-    "tea-ceremony",
-    "tai-chi",
-    "yin-yang",
-    "reviews",
-    "shop",
-    "contact",
+    "how",
+    "testimonials",
+    "free",
+    "about",
     "classes",
+    "contact",
     "tea-list",
-    "connect",
   ]);
 });
 
-test("no magic, and the only price is the team-event anchor", async ({ page }) => {
+test("prices sit only in the booking section and its policy", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  // Typing before React hydrates is lost; wait until the page is live.
-  await page.waitForLoadState("networkidle");
 
-  const main = page.locator("main");
-  await expect(main).not.toContainText(/magic/i);
-  // Every price lives on The Tea Temple (2026-10-27), except the per-guest
-  // anchor for team events (2026-10-29), which must match its #gatherings.
-  const pricesOutsideCorporate = await page.evaluate(() =>
+  await expect(page.locator("main")).not.toContainText(/magic/i);
+  const pricesElsewhere = await page.evaluate(() =>
     [...document.querySelectorAll("header, footer, main > section, dialog")]
-      .filter((el) => el.id !== "corporate")
+      .filter((el) => el.id !== "book" && el.id !== "how")
       .map((el) => el.textContent ?? "")
       .filter((text) => /\$\s?\d/.test(text)),
   );
-  expect(pricesOutsideCorporate).toEqual([]);
-  await expect(page.locator("#corporate")).toContainText(`$${SITE.gathering.perGuest}`);
+  expect(pricesElsewhere).toEqual([]);
 });
 
-test("the Tea Temple is offered for booking", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
+test("nothing links to the Tea Temple or its shop", async ({ page }) => {
   await page.goto("/");
-  // Typing before React hydrates is lost; wait until the page is live.
-  await page.waitForLoadState("networkidle");
-
-  const temple = page.locator("#book").getByRole("link", {
-    name: new RegExp(HOME.doors.doors[1].cta.label),
-  });
-  await expect(temple).toHaveAttribute("href", SITE.booking.url);
-  await expect(temple).toHaveAttribute("target", "_blank");
+  await expect(page.locator('a[href*="entertheteatemple"]')).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /^shop$/i })).toHaveCount(0);
 });
 
 test("the booking policy is readable on a phone", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
-  await page.waitForLoadState("networkidle");
 
-  // The terms sit above the contact form as a disclosure: teaser first, the
-  // full text once opened.
-  const policy = page.locator("#contact details");
-  await policy.locator("summary").click();
-  const paymentTerm = HOME.bookingPolicy.items[0].text.slice(0, 40);
-  await expect(policy.getByText(paymentTerm)).toBeVisible();
+  // The policy sits in "How it works", always open.
+  await expect(page.locator("#how").getByText(HOME.howItWorks.policy[0])).toBeVisible();
 
-  // Nothing may push the page sideways (§4).
+  // Nothing may push the page sideways.
   const overflow = await page.evaluate(
     () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );

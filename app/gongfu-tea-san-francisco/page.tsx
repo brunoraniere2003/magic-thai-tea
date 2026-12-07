@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { SectionHeading } from "@/components/shared";
+import { CalLink } from "@/components/shared/CalLink";
 import { buttonClasses } from "@/components/ui/Button";
 import { GONGFU } from "@/content/gongfu";
 import { SITE } from "@/content/site";
@@ -14,9 +16,6 @@ export const metadata: Metadata = {
     description: GONGFU.seoDescription,
   },
 };
-
-const external = (href: string) =>
-  href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
 /** A search landing page for "gongfu tea ceremony San Francisco" (teardown play 1). */
 export default function GongfuTeaSanFrancisco() {
@@ -51,20 +50,29 @@ export default function GongfuTeaSanFrancisco() {
               <h3 className="font-display text-xl text-cream">{option.title}</h3>
               <p className="mt-2 flex-1 font-sans text-sm leading-relaxed text-stone">
                 {option.text}
-                {"showGatheringPrice" in option ?` $${perGuest} per guest, ${minGuests}+ guests, ${hours} hours.` : null}
+                {"showGatheringPrice" in option ? ` $${perGuest} per guest, ${minGuests}+ guests, ${hours} hours.` : null}
               </p>
-              <a href={option.cta.href} {...external(option.cta.href)} className={buttonClasses("primary", "mt-6")}>
-                {option.cta.label}
-              </a>
+              {option.cta.href.startsWith("https://cal.com") ? (
+                <CalLink href={option.cta.href} className={buttonClasses("primary", "mt-6")}>
+                  {option.cta.label}
+                </CalLink>
+              ) : (
+                <Link href={option.cta.href} className={buttonClasses("primary", "mt-6")}>
+                  {option.cta.label}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
       </section>
 
       <p className="mt-16 max-w-2xl font-sans text-base leading-relaxed text-stone">{GONGFU.about}</p>
-      <a href={SITE.introCallUrl} target="_blank" rel="noopener noreferrer" className="link-lux mt-6 inline-block">
-        Not sure which? Book a free 15-minute call
-      </a>
+      <p className="mt-6 font-sans text-base text-stone">
+        Still deciding?{" "}
+        <CalLink href={SITE.cal.introCall} className="link-lux">
+          Book a free 15-minute call
+        </CalLink>
+      </p>
     </main>
   );
 }

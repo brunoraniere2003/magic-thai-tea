@@ -1,48 +1,37 @@
 import { Hero } from "@/components/sections/home/Hero";
-import { Practice } from "@/components/sections/home/Practice";
-import { YinYang } from "@/components/sections/home/YinYang";
-import { Reviews } from "@/components/sections/home/Reviews";
-import { TwoDoors } from "@/components/sections/home/TwoDoors";
-import { Corporate } from "@/components/sections/home/Corporate";
-import { Shop } from "@/components/sections/home/Shop";
+import { Lineage } from "@/components/sections/home/Lineage";
+import { Book } from "@/components/sections/home/Book";
+import { HowItWorks } from "@/components/sections/home/HowItWorks";
+import { Testimonials } from "@/components/sections/home/Testimonials";
+import { TasteFirst } from "@/components/sections/home/TasteFirst";
+import { StarterKits } from "@/components/sections/home/StarterKits";
 import { About } from "@/components/sections/home/About";
-import { TeaList } from "@/components/sections/home/TeaList";
-import { Connect } from "@/components/sections/home/Connect";
-import { Events } from "@/components/sections/home/Events";
-import { Contact } from "@/components/sections/home/Contact";
 import { ClassSchedule } from "@/components/sections/home/ClassSchedule";
-import { HOME } from "@/content/home";
+import { Contact } from "@/components/sections/home/Contact";
+import { TeaList } from "@/components/sections/home/TeaList";
 
 /**
- * Page order (brief 2026-10-29):
- * Hero > Team events > About > Two ways to book > Tea Ceremony > Tai Chi >
- * Tea + Tai Chi > Reviews > Take the tea home > Contact > Tai Chi classes >
- * Tea List > Connect > Events.
- *
- * The page now leads with the team-event offer (price, steps, two business
- * quotes); the weekly class schedule sits low, where students look for it.
+ * One site, one page (spec 039, ADR 0020), in the order of Ethan's brief:
+ * Hero > Why me > Book (three tracks + virtual) > How it works > Reviews >
+ * Taste it first > (Starter kits, off for now) > About > Tai Chi classes >
+ * Contact > Tea List.
  */
 export default function Home() {
-  const [tea, taichi] = HOME.practices;
-
   return (
     <main id="main" className="relative flex flex-1 flex-col">
       <Hero />
-      <Corporate />
+      <Lineage />
+      <Book />
+      <HowItWorks />
+      <Testimonials />
+      <TasteFirst />
+      <StarterKits />
       <About />
-      <TwoDoors />
-      <Practice practice={tea} />
-      <Practice practice={taichi} reversed />
-      <YinYang />
-      <Reviews />
-      <Shop />
-      <Contact />
       {/* Drawn from the calendar feed, not embedded: Google's iframe would
           republish his private bookings, errands and home address. */}
       <ClassSchedule />
+      <Contact />
       <TeaList />
-      <Connect />
-      <Events />
     </main>
   );
 }

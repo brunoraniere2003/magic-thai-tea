@@ -156,3 +156,17 @@ Conferido ao vivo com Playwright em 1440px e em iPhone 13, nos dois caminhos de 
 ## 2026-11-19
 
 - **feat(seo)** — Play 1 da teardown de concorrentes (ADR 0019): `app/sitemap.ts` e `app/robots.ts` (antes os dois davam 404), nova página `/gongfu-tea-san-francisco` (copy em `content/gongfu.ts`) com link no rodapé. Âncoras do menu agora levam de volta à home a partir de outra página (`lib/smoothScroll.ts`, rodapé com `/#secao`). Teste: `app/seo.test.ts`.
+
+## 2026-12-07
+
+### Spec 039: site único (a Tea Temple entra no Dragon)
+
+- **Pedido do Ethan** (brief a partir da auditoria de marca da Hannah Vhugen): um site, um fluxo de reserva (escolher horário, depois pagar), uma oferta na frente: "Private & executive tea and movement immersion". entertheteatemple.com passa a redirecionar (301) para cá. Push em `main` autorizado no brief com todos os gates verdes.
+- **docs** — spec 039 (`source-brief`, `requirements`, `design`, `tasks`); **ADR 0020** (site único; reverte o ADR 0017 e a regra de um preço só) e **ADR 0021** (horário antes do pagamento, no Cal.com).
+- **feat(039) — página nova**, na ordem do brief: hero sem WebGL com uma foto horizontal; "Why me" (4 credenciais + selo da Silk & Jade); três trilhas (residências com a tabela de preços, executive retreats em faixa oxblood, bespoke events, virtual); como funciona (3 passos + a política sempre aberta); depoimentos num slider só (setas, swipe, teclado, sem autoplay, tag por experiência); "Taste it first"; About; aulas de Tai Chi; contato; Tea List.
+- **feat(039) — reserva**: `SITE.cal` guarda os links do Cal.com; o popup só carrega no primeiro clique (`CalLink`). Enquanto os eventos pagos não existem (B22), todo "Pick a time" abre a chamada grátis de 15 min. "Plan your event" leva ao formulário com "Bespoke Event / Wedding" já escolhido.
+- **feat(039) — header e rodapé**: 5 âncoras + "Pick a time" sempre visível; sem overlay numerado e sem a caixa da Tea Temple. Rodapé com Instagram, The Third Steep, "Be a guest on the show", e-mail, Text Ethan, a linha da Silk & Jade, o aviso legal e o 988.
+- **Fora**: loja e todo link para a Temple, Corporate, Two Doors, Practice, Yin & Yang, Reviews antigos, Connect, Events, o hero em WebGL e os componentes que só eles usavam. Kits de chá prontos em `content/home.ts`, desligados até o Ethan mandar os dados (B26).
+- **Tea List**: continua uma lista só, no formulário `tea-list` da Temple, agora postando em `/tea-list` (o único caminho que o `netlify.toml` da Temple mantém fora do 301; um redirect descartaria o POST).
+- **Verificação**: lint ✅ · typecheck ✅ · 136 unit ✅ · build ✅ · 21 E2E ✅ · desktop 1440 e celular 390 conferidos seção a seção, 0 px de overflow · popup do Cal.com abre no clique.
+
