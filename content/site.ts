@@ -32,9 +32,9 @@ const INTRO_CALL =
  * Where each "Pick a time" button goes: a PAID Cal.com event, where the guest
  * picks a time and then pays inside Cal.com (ADR 0021).
  *
- * Until Ethan creates a paid event, its button falls back to the free intro
- * call (brief §5). To switch one on, paste its link here, for example
- * "https://cal.com/redflyingdragon/quiet-cup". Never a book.stripe.com link.
+ * The price, refund rule and booking questions live on each Cal.com event.
+ * If one is ever switched off, point its button at INTRO_CALL (brief §5).
+ * Never a book.stripe.com link.
  */
 export interface SiteCal {
   introCall: string;
@@ -102,11 +102,10 @@ export const SITE: Site = {
   headerCta: { label: "Pick a time", href: "#book" },
   cal: {
     introCall: INTRO_CALL,
-    // Fallback until the paid events exist (Needs Ethan, spec 039).
-    quietCup: INTRO_CALL,
-    settleIn: INTRO_CALL,
-    fullTemple: INTRO_CALL,
-    virtual: INTRO_CALL,
+    quietCup: "https://cal.com/redflyingdragon/quiet-cup",
+    settleIn: "https://cal.com/redflyingdragon/settle-in",
+    fullTemple: "https://cal.com/redflyingdragon/the-full-temple",
+    virtual: "https://cal.com/redflyingdragon/virtual-session",
   },
   gathering: { perGuest: 125, minGuests: 6, hours: 2 },
   newsletter: {

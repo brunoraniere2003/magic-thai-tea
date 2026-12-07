@@ -29,6 +29,13 @@ describe("SITE content", () => {
     }
   });
 
+  it("sends every Pick a time to its own paid event", () => {
+    const { introCall, ...paid } = SITE.cal;
+    const links = Object.values(paid);
+    expect(new Set(links).size).toBe(links.length);
+    expect(links).not.toContain(introCall);
+  });
+
   it("keeps the team price the Tea Temple's check compares", () => {
     expect(SITE.gathering).toEqual({ perGuest: 125, minGuests: 6, hours: 2 });
   });

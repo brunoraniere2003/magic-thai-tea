@@ -10,7 +10,7 @@ O fluxo anterior existia por um motivo: o formulário de pagamento do Cal.com **
 ## Decisão
 - Todo "Pick a time" abre um evento **pago** do Cal.com (app da Stripe já conectado: os eventos `quiet-cup-2`, `settle-in-2`, `full-temple-2` cobram $130/$220/$320 hoje). O horário é escolhido, o pagamento vem em seguida dentro do Cal.com, e a reserva só confirma paga.
 - Um evento por degustação, com preço **do grupo** (1–5 convidados), como o brief pede: Quiet Cup $130, Settle In $220, The Full Temple $320, Virtual $210 (aviso mínimo de 7 dias). Os 15 eventos pagos por tamanho de grupo e os eventos grátis de redirecionamento da Stripe deixam de ser usados.
-- Os links vivem em `SITE.cal` (`content/site.ts`). Enquanto um evento pago não existir, o botão aponta para a chamada grátis de 15 min (fallback do brief).
+- Os links vivem em `SITE.cal` (`content/site.ts`). Os quatro eventos foram criados em 2026-12-07: `quiet-cup`, `settle-in`, `the-full-temple`, `virtual-session`. Se um sair do ar, o botão volta para a chamada grátis de 15 min (fallback do brief).
 - O popup do Cal.com só carrega no clique (`components/shared/CalLink.tsx`): zero script de terceiro no carregamento, LCP e CLS intactos. Sem JavaScript, é um link comum.
 
 ## Consequências

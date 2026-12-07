@@ -7,7 +7,7 @@
 - [x] ADR 0020 (site único; reverte o ADR 0017 e a regra de um preço só) e ADR 0021 (horário antes do pagamento; reverte o pay-first na Stripe).
 
 ## 2. Conteúdo
-- [x] `content/site.ts`: nav de 5 âncoras + "Pick a time"; `SITE.cal` (5 links, todos no intro call até os eventos pagos existirem); `partner` (Silk & Jade); `disclaimer` + `crisisLine`; `social`; `newsletter.url` → `/tea-list`; SEO novo.
+- [x] `content/site.ts`: nav de 5 âncoras + "Pick a time"; `SITE.cal` (intro call + 4 eventos pagos criados no Cal.com); `partner` (Silk & Jade); `disclaimer` + `crisisLine`; `social`; `newsletter.url` → `/tea-list`; SEO novo.
 - [x] `content/home.ts` reescrito na ordem do brief: hero, linhagem, três trilhas + virtual, como funciona, depoimentos (com tag), taste it first, kits (desligados), about, aulas, contato, Tea List.
 - [x] `content/gongfu.ts`: CTAs para `/#book` e para o intro call; copy sem negativas.
 - [x] Fora: practices, yin & yang, corporate, two doors, booking policy antiga, reviews, connect, events, shop.
@@ -20,7 +20,7 @@
 ## 4. Testes
 - [x] Unit: `content/home.test.ts` (alvos do Cal, preços do brief, sem travessão nem negativa na nossa copy, nada da Tea Temple fora do Tea List, kits só com preço + Stripe), `content/site.test.ts`, `lib/booking/calLink.test.ts`, `subscribe.test.ts` (`/tea-list`).
 - [x] E2E: hero → `#book` e intro call; 4 "Pick a time" no Cal; "Plan your event" preenche o tipo; slider por seta e teclado; ordem das seções; preço só em `#book`/`#how`; nenhum link para a Tea Temple; menu do celular abre, lista e fecha com Esc; sem overflow a 375 px.
-- [x] Gates: lint ✅ · typecheck ✅ · 136 unit ✅ · build ✅ · 21 E2E ✅.
+- [x] Gates: lint ✅ · typecheck ✅ · 137 unit ✅ · build ✅ · 21 E2E ✅.
 
 ## 5. Verificação visual
 - [x] Desktop 1440 e celular 390, seção a seção; 0 px de overflow. Ajustes: depoimentos alinhados ao título, política em colunas, botões do "Taste it first" em uma linha.
@@ -32,4 +32,4 @@
 - [ ] Tea Temple: `netlify.toml` com `/tea-list` (200) antes do `/*` 301 → `https://theredflyingdragon.com/`; conferir raiz, caminho, `www` e o POST do Tea List.
 
 ## 7. Pendências do Ethan
-Em `docs/blockers.md` (B22–B30).
+Em `docs/blockers.md` (B23–B28).
