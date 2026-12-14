@@ -61,12 +61,8 @@ export function Footer() {
               </a>
             </li>
             <li>
-              <a
-                href={social.guestForm}
-                {...newTab}
-                className="inline-flex min-h-11 items-center font-sans text-xs text-stone/90 underline decoration-stone/40 underline-offset-4 transition-colors hover:text-cream"
-              >
-                Be a guest on the show<span className="sr-only"> (opens in a new tab)</span>
+              <a href={social.guestForm} {...newTab} className={linkClasses}>
+                Be a Guest on the Show<span className="sr-only"> (opens in a new tab)</span>
               </a>
             </li>
           </ul>

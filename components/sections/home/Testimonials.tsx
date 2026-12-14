@@ -1,13 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent, type WheelEvent } from "react";
 import { Reveal } from "@/components/motion";
 import { SectionHeading } from "@/components/shared";
 import { HOME } from "@/content/home";
-import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
-
-const arrowClasses =
-  "flex size-11 items-center justify-center rounded-full border border-gold/50 text-cream transition-colors hover:border-gold hover:bg-gold/10 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold disabled:cursor-default disabled:opacity-35 disabled:hover:bg-transparent";
+import { railArrowClasses as arrowClasses, useRail } from "@/lib/hooks/useRail";
 
 /**
  * Every review in one slider (spec 039 R13): native scroll-snap (so a phone
@@ -15,51 +11,8 @@ const arrowClasses =
  * track, no autoplay. The experience tag shows only when it is filled in.
  */
 export function Testimonials() {
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [edges, setEdges] = useState({ start: true, end: false });
-  const reducedMotion = useReducedMotion();
+  const { ref: trackRef, edges, move, onKeyDown, onWheel } = useRail<HTMLUListElement>();
   const { testimonials, testimonialsHeading } = HOME;
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const update = () =>
-      setEdges({
-        start: track.scrollLeft <= 4,
-        end: track.scrollLeft + track.clientWidth >= track.scrollWidth - 4,
-      });
-    update();
-    track.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      track.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, []);
-
-  const move = (direction: 1 | -1) => {
-    const track = trackRef.current;
-    const card = track?.querySelector("li");
-    if (!track || !card) return;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollBy({
-      left: direction * (card.offsetWidth + gap),
-      behavior: reducedMotion ? "auto" : "smooth",
-    });
-  };
-
-  const onKeyDown = (event: KeyboardEvent<HTMLUListElement>) => {
-    if (event.key === "ArrowRight") move(1);
-    else if (event.key === "ArrowLeft") move(-1);
-    else return;
-    event.preventDefault();
-  };
-
-  // A trackpad's sideways swipe scrolls the slider natively; keep the page's
-  // smooth-scroll library from taking it. Vertical scrolling stays the page's.
-  const onWheel = (event: WheelEvent<HTMLUListElement>) => {
-    if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) event.stopPropagation();
-  };
 
   return (
     <section id="testimonials" className="scroll-mt-24 py-20 sm:py-28">

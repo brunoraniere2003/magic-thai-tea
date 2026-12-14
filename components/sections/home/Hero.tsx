@@ -15,7 +15,7 @@ export function Hero() {
 
   return (
     <section id="top" className="relative pt-28 sm:pt-36">
-      <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[1.35fr_1fr] lg:items-end lg:gap-16">
+      <div className="mx-auto grid max-w-7xl gap-8 px-6 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:[align-items:last_baseline]">
         <div>
           <p className="label text-gold">{eyebrow}</p>
           {/* Same lines before and after Fraunces loads, so nothing jumps: the
@@ -25,20 +25,22 @@ export function Hero() {
             {title}
           </h1>
         </div>
-        <div className="flex flex-col gap-6 lg:pb-3">
+        <div className="flex flex-col gap-8">
           <p className="max-w-md font-sans text-base leading-relaxed text-stone sm:text-lg">
             {subtitle}
           </p>
-          <div className="flex flex-col items-start gap-5">
-            <AnchorLink href={cta.href} className={buttonClasses("primary", "px-10")}>
+          {/* The buttons share the paragraph's measure (max-w-md), so text and
+              actions make one block with one left and one right edge: two
+              equal halves side by side, or stacked full width on a phone.
+              Brass for the booking, stone for the call: rank by colour,
+              not size. */}
+          <div className="grid w-full max-w-md gap-3 sm:grid-cols-2">
+            <AnchorLink href={cta.href} className={buttonClasses("primary", "px-4")}>
               {cta.label}
             </AnchorLink>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <p className="font-sans text-sm text-stone">{teamLink.lead}</p>
-              <CalLink href={teamLink.href} className={buttonClasses("secondary")}>
-                {teamLink.label}
-              </CalLink>
-            </div>
+            <CalLink href={teamLink.href} className={buttonClasses("secondary", "px-4")}>
+              {teamLink.label}
+            </CalLink>
           </div>
         </div>
       </div>

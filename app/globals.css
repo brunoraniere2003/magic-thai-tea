@@ -480,3 +480,38 @@ body {
     animation-duration: 4.2s !important;
   }
 }
+
+/* "Tales from the tea table": the full-screen photo viewer (a native
+   <dialog>). It fades in and out on opacity only; the page behind stays put. */
+.tales-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: var(--color-stage);
+  opacity: 0;
+  transition:
+    opacity 220ms var(--ease-lux),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+.tales-viewer[open] {
+  opacity: 1;
+}
+@starting-style {
+  .tales-viewer[open] {
+    opacity: 0;
+  }
+}
+.tales-viewer::backdrop {
+  background: transparent;
+}
+html:has(.tales-viewer[open]) {
+  overflow: hidden;
+}

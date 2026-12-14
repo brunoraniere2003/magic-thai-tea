@@ -19,7 +19,7 @@ test("header and footer render with navigation", async ({ page }) => {
 
   const footer = page.getByRole("contentinfo");
   await expect(footer.getByRole("link", { name: "Text Ethan" })).toBeVisible();
-  await expect(footer.getByRole("link", { name: /Be a guest on the show/ })).toHaveAttribute(
+  await expect(footer.getByRole("link", { name: /Be a Guest on the Show/ })).toHaveAttribute(
     "href",
     SITE.social.guestForm,
   );

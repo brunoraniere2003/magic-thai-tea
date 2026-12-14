@@ -12,11 +12,12 @@ describe("SITE content", () => {
     expect(SITE.seo.url).toContain("theredflyingdragon.com");
   });
 
-  it("has five in-page links and a persistent Pick a time (spec 039 R22)", () => {
+  it("has six in-page links and a persistent Pick a time (spec 039 R22)", () => {
     expect(SITE.nav.map((item) => item.href)).toEqual([
       "#book",
       "#lineage",
       "#testimonials",
+      "#tales",
       "#about",
       "#contact",
     ]);

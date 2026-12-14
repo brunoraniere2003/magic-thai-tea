@@ -99,6 +99,7 @@ export const SITE: Site = {
     { label: "Book", href: "#book" },
     { label: "Why Me", href: "#lineage" },
     { label: "Reviews", href: "#testimonials" },
+    { label: "Gallery", href: "#tales" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],

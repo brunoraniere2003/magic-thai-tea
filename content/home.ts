@@ -30,13 +30,26 @@ export interface SectionIntro {
   intro?: string;
 }
 
+/** One photo in "Tales from the tea table": a real past session. */
+export interface TalePhoto {
+  src: string;
+  alt: string;
+  caption: string;
+  width: number;
+  height: number;
+}
+
+export interface TalesContent extends SectionIntro {
+  photos: TalePhoto[];
+}
+
 export interface HeroContent {
   eyebrow: string;
   title: string;
   subtitle: string;
   cta: HeroCta;
-  /** The quiet text link for team buyers: "Planning for a team? Book a 15-min call". */
-  teamLink: HeroCta & { lead: string };
+  /** The second button, beside "Pick a time": the free 15-minute call. */
+  teamLink: HeroCta;
   /** The page's one bold image: a tea setup, cropped wide. */
   image: PracticeImage;
 }
@@ -193,6 +206,7 @@ export interface HomeContent {
   howItWorks: HowItWorksContent;
   testimonialsHeading: SectionIntro;
   testimonials: Testimonial[];
+  tales: TalesContent;
   tasteFirst: TasteFirstContent;
   starterKits: StarterKitsContent;
   about: AboutContent;
@@ -211,7 +225,6 @@ export const HOME: HomeContent = {
       "Taiwanese gongfu tea and Yang 37 Tai Chi from a Taipei-trained practitioner. I bring the full ceremony to your home, office or retreat. You leave calmer, sharper, and with a practice you keep.",
     cta: { label: "Pick a time", href: "#book" },
     teamLink: {
-      lead: "Planning for a team?",
       label: "Book a 15-min call",
       href: SITE.cal.introCall,
     },
@@ -383,6 +396,26 @@ export const HOME: HomeContent = {
       tag: "",
     },
   ],
+
+  // Photos of past sessions, in /public/images/tales/. Add one by copying a
+  // line; width and height are the file's own pixels.
+  tales: {
+    eyebrow: "Gallery",
+    title: "Tales from the tea table",
+    intro: "Living rooms, long tables and one park bench. Tap a photo to see it large.",
+    photos: [
+      { src: "/images/tales/01-welcome-bay-window.jpg", width: 1024, height: 768, caption: "You're just in time for tea!", alt: "Ethan, arms open, behind a round table set with two gongfu trays, persimmons, an apple and a red cloth" },
+      { src: "/images/tales/02-fire-table-evening.jpg", width: 768, height: 1024, caption: "Ooooo...mystical...", alt: "Ethan in a red silk jacket behind a carved tea tray, a fire glowing in the table below" },
+      { src: "/images/tales/03-guests-at-the-long-table.jpg", width: 1024, height: 768, caption: "Tea and smiles. What more could we want?", alt: "Four guests smiling around a long table of teapots and cups, Ethan making a peace sign" },
+      { src: "/images/tales/04-teaching-at-the-tray.jpg", width: 768, height: 1024, caption: "Once the beads are out, you know it's tea time.", alt: "Ethan in mala beads pouring at a bamboo tray, cups set out along a painted runner" },
+      { src: "/images/tales/05-table-from-above.jpg", width: 768, height: 1024, caption: "A wonderful session with the owner @Millay in Mission Dolores", alt: "A tea table from above: a bamboo tray, four cups on wooden saucers and a dragon at the end of the runner" },
+      { src: "/images/tales/06-pouring-and-laughing.jpg", width: 768, height: 1024, caption: "Left and Right brain coherence? Count me in! Allow me to demostrate the special technique.", alt: "Ethan laughing as he pours hot water into a glass pitcher, a second flask in his other hand" },
+      { src: "/images/tales/07-cups-around-the-dragon.jpg", width: 1200, height: 1600, caption: "In Aetherton with the tech bros? Tea doesn't discriminate!", alt: "Three white cups on wooden saucers before a dragon figure, persimmons, an apple and a gaiwan on a dark round table" },
+      { src: "/images/tales/08-tea-on-a-park-bench.jpg", width: 1024, height: 768, caption: "Nature Tea Time with Pwo Pwo :)", alt: "A guest in a red jacket on a park bench beside a small tea setup and two flasks" },
+      { src: "/images/tales/09-tray-fruit-and-leaves.jpg", width: 1024, height: 768, caption: "Whole leaf tea vs. trapped tea dusk (which do you prefer?)", alt: "A bamboo tray from above with a glass teapot, two cups and a pile of whole tea leaves, fruit beside it" },
+      { src: "/images/tales/10-tea-and-lunch.jpg", width: 1024, height: 768, caption: "Nourishment for the mind, body, and spirit!", alt: "A round table with teapots, cups and a tray between two plates of lunch" },
+    ],
+  },
 
   tasteFirst: {
     title: "Taste it first.",
