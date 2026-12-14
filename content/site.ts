@@ -100,6 +100,7 @@ export const SITE: Site = {
     { label: "Why Me", href: "#lineage" },
     { label: "Reviews", href: "#testimonials" },
     { label: "Gallery", href: "#tales" },
+    { label: "Silk & Jade", href: "#silk-and-jade" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ],

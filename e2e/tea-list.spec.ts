@@ -48,7 +48,7 @@ test("the page carries the sections in the brief's order", async ({ page }) => {
     sections.map((section) => section.id),
   );
 
-  // Spec 039 R1, plus the gallery after the reviews. The starter kits ("kits") stay hidden until Ethan fills them in.
+  // Spec 039 R1, plus the gallery and Silk & Jade after the reviews. The starter kits ("kits") stay hidden until Ethan fills them in.
   expect(ids).toEqual([
     "top",
     "lineage",
@@ -56,6 +56,7 @@ test("the page carries the sections in the brief's order", async ({ page }) => {
     "how",
     "testimonials",
     "tales",
+    "silk-and-jade",
     "free",
     "about",
     "classes",

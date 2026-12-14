@@ -43,6 +43,25 @@ export interface TalesContent extends SectionIntro {
   photos: TalePhoto[];
 }
 
+/** One of Silk & Jade's oolongs, as they name it on silkandjade.com. */
+export interface PartnerTea {
+  name: string;
+  /** The Chinese name from their label. */
+  zh: string;
+  /** The cultivar or origin their Chinese name gives, if any. */
+  origin: string;
+}
+
+/** The Silk & Jade section: only what they publish about themselves. */
+export interface SilkAndJadeContent extends SectionIntro {
+  pillars: { term: string; text: string }[];
+  teasTitle: string;
+  teas: PartnerTea[];
+  galleryLabel: string;
+  cta: string;
+  photos: TalePhoto[];
+}
+
 export interface HeroContent {
   eyebrow: string;
   title: string;
@@ -207,6 +226,7 @@ export interface HomeContent {
   testimonialsHeading: SectionIntro;
   testimonials: Testimonial[];
   tales: TalesContent;
+  silkAndJade: SilkAndJadeContent;
   tasteFirst: TasteFirstContent;
   starterKits: StarterKitsContent;
   about: AboutContent;
@@ -414,6 +434,48 @@ export const HOME: HomeContent = {
       { src: "/images/tales/08-tea-on-a-park-bench.jpg", width: 1024, height: 768, caption: "Nature Tea Time with Pwo Pwo :)", alt: "A guest in a red jacket on a park bench beside a small tea setup and two flasks" },
       { src: "/images/tales/09-tray-fruit-and-leaves.jpg", width: 1024, height: 768, caption: "Whole leaf tea vs. trapped tea dusk (which do you prefer?)", alt: "A bamboo tray from above with a glass teapot, two cups and a pile of whole tea leaves, fruit beside it" },
       { src: "/images/tales/10-tea-and-lunch.jpg", width: 1024, height: 768, caption: "Nourishment for the mind, body, and spirit!", alt: "A round table with teapots, cups and a tray between two plates of lunch" },
+    ],
+  },
+
+  // Silk & Jade, the tea partner. Every fact here is from their own site,
+  // silkandjade.com (home and About us): keep it that way.
+  silkAndJade: {
+    eyebrow: "Official collaboration",
+    title: "Every cup I pour comes from Silk & Jade",
+    intro:
+      "Silk & Jade Teahouse is a small, family-owned boutique tea house specializing in premium teas from Taiwan. Its owners have done so much for me and for this practice, and I am proud to pour their tea at every session.",
+    pillars: [
+      {
+        term: "A family's craft",
+        text: "Founded by Joe and Nina, a husband-and-wife team, and run by the family. Joe is a native of Taiwan.",
+      },
+      {
+        term: "Chosen by a Tea Master",
+        text: "Joe's mother, Lily, a certified Tea Master who lives in Taiwan, selects their oolongs from boutique farms where the leaves are plucked by hand.",
+      },
+      {
+        term: "Eco-luxury",
+        text: "Their ethos: sustainably sourced teas, held to the highest standard of quality.",
+      },
+    ],
+    teasTitle: "Six oolongs from Taiwan",
+    teas: [
+      { name: "Jade Oolong", zh: "文山包種", origin: "Wenshan Baozhong" },
+      { name: "Milky Oolong", zh: "金萱", origin: "Jin Xuan" },
+      { name: "Silk Oolong", zh: "阿里山", origin: "Alishan" },
+      { name: "Smokey Oolong", zh: "凍頂", origin: "Dong Ding" },
+      { name: "Ruby Oolong", zh: "紅寶石", origin: "Hong Bao Shi" },
+      { name: "Amber Oolong", zh: "白毫", origin: "Bai Hao" },
+    ],
+    galleryLabel: "Pouring with Silk & Jade",
+    cta: "Visit Silk & Jade",
+    photos: [
+      { src: "/images/silk-and-jade/01-thumbs-up-behind-the-bar.jpg", width: 1050, height: 1400, caption: "Thumbs up with Joe, behind the bar", alt: "Ethan and Joe, the owner of Silk & Jade, arm in arm behind a tea bar, both giving a thumbs up" },
+      { src: "/images/silk-and-jade/02-the-silk-and-jade-team.jpg", width: 933, height: 1400, caption: "With Joe and the Silk\u00a0&\u00a0Jade team", alt: "Ethan with Joe and the Silk & Jade team before their green banner, boxes of their oolongs set out on the table" },
+      { src: "/images/silk-and-jade/03-pouring-at-the-counter.jpg", width: 1050, height: 1400, caption: "Pouring at the counter", alt: "Ethan pouring from a glass teapot into a pitcher on a carved tray at a teal tiled counter" },
+      { src: "/images/silk-and-jade/04-at-the-bar-together.jpg", width: 1050, height: 1400, caption: "Behind the bar with Joe", alt: "Ethan at the tea bar beside Joe, the owner of Silk & Jade, brass kettles and glass jars on the shelves behind" },
+      { src: "/images/silk-and-jade/05-weighing-the-leaves.jpg", width: 1050, height: 1400, caption: "Weighing the leaves", alt: "Ethan weighing tea leaves in a white dish on a scale" },
+      { src: "/images/silk-and-jade/06-serving-a-flight.jpg", width: 1050, height: 1400, caption: "Serving a flight", alt: "Ethan holding a wooden tray of four small cups to serve" },
     ],
   },
 

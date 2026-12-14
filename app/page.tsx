@@ -4,6 +4,7 @@ import { Book } from "@/components/sections/home/Book";
 import { HowItWorks } from "@/components/sections/home/HowItWorks";
 import { Testimonials } from "@/components/sections/home/Testimonials";
 import { Tales } from "@/components/sections/home/Tales";
+import { SilkAndJade } from "@/components/sections/home/SilkAndJade";
 import { TasteFirst } from "@/components/sections/home/TasteFirst";
 import { StarterKits } from "@/components/sections/home/StarterKits";
 import { About } from "@/components/sections/home/About";
@@ -14,7 +15,7 @@ import { TeaList } from "@/components/sections/home/TeaList";
 /**
  * One site, one page (spec 039, ADR 0020), in the order of Ethan's brief:
  * Hero > Why me > Book (three tracks + virtual) > How it works > Reviews >
- * Tales from the tea table (gallery) > Taste it first > (Starter kits, off
+ * Tales from the tea table (gallery) > Silk & Jade > Taste it first > (Starter kits, off
  * for now) > About > Tai Chi classes >
  * Contact > Tea List.
  */
@@ -27,6 +28,7 @@ export default function Home() {
       <HowItWorks />
       <Testimonials />
       <Tales />
+      <SilkAndJade />
       <TasteFirst />
       <StarterKits />
       <About />

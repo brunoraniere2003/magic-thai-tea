@@ -3,11 +3,10 @@ import { Reveal, Stagger } from "@/components/motion";
 import { SectionHeading } from "@/components/shared";
 import { HOME } from "@/content/home";
 import { SITE } from "@/content/site";
-import { buttonClasses } from "@/components/ui/Button";
 
 /**
  * "Why me" (spec 039 R5-R6): the lineage as a ruled list (credentials, not
- * steps, so no numbers), and the Silk & Jade collaboration with their logo.
+ * steps, so no numbers), and a pointer to the Silk & Jade section.
  */
 export function Lineage() {
   const { lineage } = HOME;
@@ -65,32 +64,17 @@ export function Lineage() {
             ))}
           </Stagger>
 
-          {/* The tea partner: their marks, one line and a link, so guests can
-              see the source is real (brief §4.2a). */}
-          <Reveal className="mt-8 flex items-start gap-6 border-t border-gold/30 pt-6 sm:mt-12 sm:pt-8">
-            <Image src={partner.logo} alt="" width={52} height={50} className="shrink-0" />
+          {/* The tea partner: their marks and a pointer to their own section
+              below, where they get the space they deserve. */}
+          <Reveal className="mt-8 flex items-center gap-5 border-t border-gold/30 pt-6 sm:mt-12 sm:pt-8">
+            <Image src={partner.logo} alt="" width={44} height={42} className="shrink-0" />
             <div className="flex flex-col items-start">
               <p className="label text-gold">{partner.badge}</p>
-              <span
-                role="img"
-                aria-label={partner.name}
-                className="mt-3 block aspect-[439/47] w-48 bg-cream"
-                style={{
-                  mask: `url(${partner.wordmark}) center / contain no-repeat`,
-                  WebkitMask: `url(${partner.wordmark}) center / contain no-repeat`,
-                }}
-              />
-              <p className="mt-3 font-display text-base italic leading-relaxed text-stone">
+              <p className="mt-2 font-display text-base italic leading-relaxed text-stone">
                 {partner.line}
               </p>
-              <a
-                href={partner.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={buttonClasses("secondary", "mt-6")}
-              >
-                Visit Silk &amp; Jade
-                <span className="sr-only"> (opens in a new tab)</span>
+              <a href="#silk-and-jade" className="link-lux mt-2 font-sans text-sm text-cream">
+                Meet Silk &amp; Jade
               </a>
             </div>
           </Reveal>

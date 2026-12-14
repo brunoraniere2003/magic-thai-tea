@@ -39,6 +39,7 @@ const AUTHORED = JSON.stringify([
   howItWorks.policyTitle,
   HOME.testimonialsHeading,
   HOME.tales,
+  HOME.silkAndJade,
   HOME.tasteFirst.title,
   HOME.tasteFirst.links,
   HOME.starterKits,
