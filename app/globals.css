@@ -413,3 +413,70 @@ body {
     opacity: 0.6;
   }
 }
+
+/* ---- Booking popup (audit 2026-12-13) ------------------------------------ */
+/* "Opening Ethan's calendar…" under Cal.com's spinner. It waits 300ms before
+   fading in, so a popup that opens fast never shows it. Opacity only. */
+.cal-wait {
+  position: fixed;
+  inset: auto 0 16vh 0;
+  z-index: 2147483647;
+  margin: 0 auto;
+  width: fit-content;
+  border: 0;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-stage) 85%, transparent);
+  color: var(--color-gold);
+  pointer-events: none;
+  animation: cal-wait-in 200ms var(--ease-lux) 300ms both;
+}
+@keyframes cal-wait-in {
+  from {
+    opacity: 0;
+  }
+}
+/* After a complete booking: the dragon and one line, over Cal.com's own
+   confirmation. Nothing to click, gone on its own. */
+.booked-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  width: auto;
+  height: auto;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  pointer-events: none;
+}
+.booked-line {
+  position: absolute;
+  inset: auto 0 12vh 0;
+  margin: 0 auto;
+  width: fit-content;
+  padding: 0.5rem 1.25rem;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--color-stage) 90%, transparent);
+  color: var(--color-gold);
+  animation: booked-line 4.2s var(--ease-lux) both;
+}
+@keyframes booked-line {
+  0% {
+    opacity: 0;
+  }
+  15%,
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  /* Opacity only, so it keeps its own timing (the global rule would cut it). */
+  .booked-line {
+    animation-duration: 4.2s !important;
+  }
+}

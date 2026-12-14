@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
+import { BOOKED_EVENT } from "@/lib/booking/calLink";
 
 /**
  * Easter eggs that live page-wide (brief 2026-10-20, section F). None of them
@@ -14,6 +15,8 @@ import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
  * - The family-and-friends door: typing "gongfu" anywhere outside a form field
  *   opens the unlisted page (app/inner-room). The footer seal opens it too.
  * - Under the lid: a small teapot in the developer console.
+ * - Booked: after a booking with nothing left to pay (the team call), the
+ *   dragon crosses once over Cal.com's confirmation, with a thank-you line.
  *
  * The rest (the third steep, the gong, the seal) live in FooterEggs.
  */
@@ -41,6 +44,14 @@ function isEditable(target: EventTarget | null): boolean {
 export function Eggs() {
   const router = useRouter();
   const [flights, setFlights] = useState(0);
+  const [bookings, setBookings] = useState(0);
+
+  // Booked on Cal.com.
+  useEffect(() => {
+    const onBooked = () => setBookings((n) => n + 1);
+    window.addEventListener(BOOKED_EVENT, onBooked);
+    return () => window.removeEventListener(BOOKED_EVENT, onBooked);
+  }, []);
 
   // Under the lid.
   useEffect(() => {
@@ -84,7 +95,43 @@ export function Eggs() {
     return () => document.removeEventListener("click", onClick);
   }, []);
 
-  return flights > 0 ? <FlyingDragon key={flights} /> : null;
+  return (
+    <>
+      {flights > 0 ? <FlyingDragon key={flights} /> : null}
+      {bookings > 0 ? <BookedThanks key={`booked-${bookings}`} /> : null}
+    </>
+  );
+}
+
+const BOOKED_LINE = "Booked. See you soon over tea.";
+
+/**
+ * The dragon and one line, in the top layer so they show over Cal.com's popup.
+ * Nothing to click (pointer-events: none); gone after one pass.
+ */
+function BookedThanks() {
+  const ref = useRef<HTMLDivElement>(null);
+  const [done, setDone] = useState(false);
+
+  useEffect(() => {
+    try {
+      ref.current?.showPopover();
+    } catch {
+      /* Older browsers: the z-index in .booked-layer does the job. */
+    }
+    const timer = setTimeout(() => setDone(true), 4400);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (done) return null;
+  return (
+    <div ref={ref} popover="manual" className="booked-layer">
+      <FlyingDragon />
+      <p role="status" className="booked-line label">
+        {BOOKED_LINE}
+      </p>
+    </div>
+  );
 }
 
 /** One pass of the ink dragon, then it is gone. */

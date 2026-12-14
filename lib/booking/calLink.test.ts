@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { toCalLink } from "./calLink";
+import { isCompleteBooking, toCalLink } from "./calLink";
 
 describe("toCalLink", () => {
   it("turns a cal.com URL into the user/event path the popup wants", () => {
@@ -16,5 +16,14 @@ describe("toCalLink", () => {
     expect(toCalLink("#contact")).toBeUndefined();
     expect(toCalLink("https://cal.com/")).toBeUndefined();
     expect(toCalLink("https://evil.example/cal.com/x/y")).toBeUndefined();
+  });
+});
+
+describe("isCompleteBooking", () => {
+  it("celebrates a booking with nothing left to pay, never one still awaiting payment", () => {
+    expect(isCompleteBooking({ paymentRequired: false })).toBe(true);
+    expect(isCompleteBooking({ paymentRequired: true })).toBe(false);
+    expect(isCompleteBooking({})).toBe(false);
+    expect(isCompleteBooking(undefined)).toBe(false);
   });
 });

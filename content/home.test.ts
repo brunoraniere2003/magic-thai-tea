@@ -24,9 +24,12 @@ const AUTHORED = JSON.stringify([
   book.privateResidences.meta,
   book.privateResidences.tastings.map((tasting) => [tasting.name, tasting.length, tasting.poured]),
   book.privateResidences.note,
+  book.privateResidences.reassurance,
+  book.privateResidences.tastings.map((tasting) => tasting.pick ?? ""),
   book.executive.name,
   book.executive.meta,
   book.executive.after,
+  book.executive.writeLink,
   book.bespoke.name,
   book.bespoke.meta,
   book.bespoke.price,
@@ -104,6 +107,14 @@ describe("HOME content", () => {
     expect(isReady({ ...kit, price: "", stripeUrl: "" })).toBe(false);
     expect(isReady({ ...kit, price: "$1", stripeUrl: "" })).toBe(false);
     expect(isReady({ ...kit, price: "$1", stripeUrl: "https://buy.stripe.com/x" })).toBe(true);
+  });
+
+  it("quotes only real reviews beside the ways to book, and marks one pick", () => {
+    const names = HOME.testimonials.map((review) => review.name);
+    expect(names).toContain(book.privateResidences.review);
+    expect(names).toContain(book.executive.review);
+    expect(book.privateResidences.tastings.filter((tasting) => tasting.pick)).toHaveLength(1);
+    expect(book.executive.writeLink.eventType).toBe("Executive Retreat");
   });
 
   it("credits every testimonial", () => {

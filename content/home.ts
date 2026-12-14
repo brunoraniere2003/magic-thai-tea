@@ -62,7 +62,12 @@ export interface Tasting {
   /** Whole group, US dollars. */
   price: number;
   cal: CalEvent;
+  /** A small mark on one tasting, e.g. "Ethan's pick". Optional. */
+  pick?: string;
 }
+
+/** A review shown beside a way to book: the name of one of HOME.testimonials. */
+export type ReviewBy = string;
 
 export interface BookContent extends SectionIntro {
   privateResidences: {
@@ -71,6 +76,9 @@ export interface BookContent extends SectionIntro {
     body: string;
     tastings: Tasting[];
     note: string;
+    /** Under the tastings, next to the buttons: how paying and refunds work. */
+    reassurance: string;
+    review: ReviewBy;
   };
   executive: {
     name: string;
@@ -80,6 +88,9 @@ export interface BookContent extends SectionIntro {
     extraTerm: { figure: string; label: string };
     cta: HeroCta;
     after: string;
+    /** For planners who would rather write: the contact form, preset. */
+    writeLink: { label: string; eventType: string };
+    review: ReviewBy;
   };
   bespoke: {
     name: string;
@@ -242,7 +253,7 @@ export const HOME: HomeContent = {
 
   book: {
     eyebrow: "Book",
-    title: "Three ways to book",
+    title: "Choose your session",
     // verbatim
     intro:
       "I bring the entire ceremonial setup, rare teas and instruction to you. Nothing for you to plan.",
@@ -259,6 +270,7 @@ export const HOME: HomeContent = {
           poured: "Two oolongs, plus 15g of tea to take home",
           price: 220,
           cal: "settleIn",
+          pick: "Ethan's pick",
         },
         {
           name: "The Full Temple",
@@ -269,6 +281,10 @@ export const HOME: HomeContent = {
         },
       ],
       note: "Prices are for your whole group. Tea snacks are always on the table.",
+      // From the booking policy below, said where the buttons are.
+      reassurance:
+        "Pick a time, then pay securely to confirm. Full refund if you cancel 72 hours or more ahead.",
+      review: "Doug Richard",
     },
     executive: {
       name: "Executive retreats",
@@ -278,6 +294,8 @@ export const HOME: HomeContent = {
       extraTerm: { figure: "Tai Chi", label: "optional" },
       cta: { label: "Book a 15-min call", href: SITE.cal.introCall },
       after: "Then I send a written proposal.",
+      writeLink: { label: "Or send me the details", eventType: "Executive Retreat" },
+      review: "Cathy Cao",
     },
     bespoke: {
       name: "Bespoke events",

@@ -6,11 +6,31 @@ import { buttonClasses } from "@/components/ui/Button";
 import { HOME } from "@/content/home";
 import { SITE } from "@/content/site";
 
+/** One real review, by name, set beside a way to book. */
+function BookingQuote({ name, className = "" }: { name: string; className?: string }) {
+  const review = HOME.testimonials.find((item) => item.name === name);
+  if (!review) return null;
+  return (
+    <figure className={`border-l border-gold/40 pl-5 ${className}`.trim()}>
+      <blockquote className="font-display text-base font-light italic leading-relaxed text-cream/90 sm:text-lg">
+        &ldquo;{review.quote}&rdquo;
+      </blockquote>
+      <figcaption className="label mt-3">
+        {review.name}
+        {review.role ? `, ${review.role}` : ""}
+      </figcaption>
+    </figure>
+  );
+}
+
 /**
- * The three tracks, plus virtual (spec 039 R7-R11). Four different surfaces on
- * purpose: a paper ledger for private tastings, an oxblood band for teams,
- * running text for bespoke events, and a low strip for virtual sessions.
- * Every "Pick a time" opens a paid Cal.com event: time first, then payment.
+ * The ways to book (spec 039 R7-R11). Four different surfaces on purpose: a
+ * paper ledger for private tastings, an oxblood band for teams, running text
+ * for bespoke events, and a low strip for virtual sessions. Every "Pick a
+ * time" opens a paid Cal.com event: time first, then payment.
+ *
+ * The ledger and the team band are what people come here for, so they are on
+ * the page the moment you land, with no scroll fade (audit 2026-12-13, #5).
  */
 export function Book() {
   const { book } = HOME;
@@ -30,34 +50,51 @@ export function Book() {
       </div>
 
       {/* Private residences: the tasting ledger, on paper. */}
-      <Reveal className="mx-auto mt-12 max-w-6xl px-6">
+      <div className="mx-auto mt-12 max-w-6xl px-6">
         <div className="paper rounded-sm px-5 py-8 sm:px-10 sm:py-10">
-          <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
+          <div className="grid gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-x-12">
             <div>
               <h3 className="font-display text-3xl text-cream sm:text-4xl">{home.name}</h3>
               <p className="label mt-3">{home.meta.join(" · ")}</p>
               <p className="mt-5 font-sans text-base leading-relaxed text-cream/85">{home.body}</p>
             </div>
-            <div>
+            <div className="lg:row-span-2">
               <ul className="divide-y divide-cream/15 border-y border-cream/15" aria-label="Tastings">
                 {home.tastings.map((tasting) => (
+                  // Phone: name and price on one line, what's poured beside a
+                  // compact button. Wider: one row of four.
                   <li
                     key={tasting.name}
-                    className="grid grid-cols-[1fr_auto] items-baseline gap-x-6 gap-y-3 py-5 sm:grid-cols-[1fr_1.5fr_auto_auto] sm:items-center"
+                    className="grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-5 sm:grid-cols-[1fr_1.2fr_auto_auto] sm:gap-x-6"
                   >
-                    <div>
-                      <p className="font-display text-xl text-cream">{tasting.name}</p>
-                      <p className="label mt-1">{tasting.length}</p>
+                    {/* Phone: name and price share the first line. Wider:
+                        `contents`, so both become cells of the row. */}
+                    <div className="col-span-2 flex items-end justify-between gap-4 sm:contents">
+                      <div>
+                        {tasting.pick ? (
+                          <p className="label mb-2 inline-block whitespace-nowrap rounded-sm border border-gold/50 px-2 py-0.5 text-gold">
+                            {tasting.pick}
+                          </p>
+                        ) : null}
+                        <p className="flex flex-wrap items-baseline gap-x-3 sm:block">
+                          <span className="font-display text-xl text-cream">{tasting.name}</span>
+                          <span className="label sm:mt-1 sm:block">{tasting.length}</span>
+                        </p>
+                      </div>
+                      <p className="font-display text-2xl text-gold sm:col-start-3 sm:row-start-1">
+                        ${tasting.price}
+                      </p>
                     </div>
-                    <p className="col-span-2 row-start-2 font-sans text-sm leading-relaxed text-stone sm:col-span-1 sm:row-start-auto">
+                    <p className="col-start-1 row-start-2 font-sans text-sm leading-relaxed text-stone sm:col-start-2 sm:row-start-1">
                       {tasting.poured}
-                    </p>
-                    <p className="col-start-2 row-start-1 font-display text-2xl text-gold sm:col-start-auto sm:row-start-auto">
-                      ${tasting.price}
                     </p>
                     <CalLink
                       href={SITE.cal[tasting.cal]}
-                      className={buttonClasses("primary", "col-span-2 sm:col-span-1")}
+                      preload
+                      className={buttonClasses(
+                        "primary",
+                        "col-start-2 row-start-2 justify-self-end px-4 tracking-[0.14em] sm:col-start-4 sm:row-start-1 sm:px-7 sm:tracking-[0.2em]",
+                      )}
                     >
                       Pick a time<span className="sr-only"> for {tasting.name}</span>
                     </CalLink>
@@ -65,14 +102,16 @@ export function Book() {
                 ))}
               </ul>
               <p className="mt-4 font-sans text-sm text-stone">{home.note}</p>
+              <p className="mt-1 font-sans text-sm text-stone">{home.reassurance}</p>
             </div>
+            <BookingQuote name={home.review} className="lg:self-end" />
           </div>
         </div>
-      </Reveal>
+      </div>
 
       {/* Executive retreats: a solid oxblood band, the terms set large. */}
       <div className="mt-16 bg-crimson">
-        <Reveal className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 sm:py-20 lg:grid-cols-[1.1fr_1fr] lg:gap-x-16">
           <div>
             <h3 className="font-display text-3xl text-cream sm:text-4xl">{executive.name}</h3>
             <p className="label mt-3 text-cream/80">{executive.meta}</p>
@@ -80,7 +119,7 @@ export function Book() {
               {executive.body}
             </p>
           </div>
-          <div className="flex flex-col gap-8">
+          <div className="flex flex-col gap-8 lg:row-span-2">
             <dl className="grid grid-cols-2 gap-x-6 gap-y-6">
               {terms.map((term) => (
                 <div key={term.label} className="flex flex-col-reverse border-t border-gold/40 pt-3">
@@ -94,9 +133,13 @@ export function Book() {
                 {executive.cta.label}
               </CalLink>
               <p className="font-sans text-sm text-cream/80">{executive.after}</p>
+              <PresetEventLink eventType={executive.writeLink.eventType} className="link-lux text-cream/80">
+                {executive.writeLink.label}
+              </PresetEventLink>
             </div>
           </div>
-        </Reveal>
+          <BookingQuote name={executive.review} className="max-w-xl lg:self-end [&_.label]:text-cream/75" />
+        </div>
       </div>
 
       {/* Bespoke events: running text, a brass rule, one button. */}
