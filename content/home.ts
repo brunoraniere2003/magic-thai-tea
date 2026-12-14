@@ -427,7 +427,7 @@ export const HOME: HomeContent = {
       { src: "/images/tales/06-pouring-and-laughing.jpg", width: 768, height: 1024, caption: "Left and Right brain coherence? Count me in! Allow me to demostrate the special technique.", alt: "Ethan laughing as he pours hot water into a glass pitcher, a second flask in his other hand" },
       { src: "/images/tales/07-cups-around-the-dragon.jpg", width: 1200, height: 1600, caption: "In Aetherton with the tech bros? Tea doesn't discriminate!", alt: "Three white cups on wooden saucers before a dragon figure, persimmons, an apple and a gaiwan on a dark round table" },
       { src: "/images/tales/08-tea-on-a-park-bench.jpg", width: 1024, height: 768, caption: "Nature Tea Time with Pwo Pwo :)", alt: "A guest in a red jacket on a park bench beside a small tea setup and two flasks" },
-      { src: "/images/tales/09-tray-fruit-and-leaves.jpg", width: 1024, height: 768, caption: "Whole leaf tea vs. trapped tea dusk (which do you prefer?)", alt: "A bamboo tray from above with a glass teapot, two cups and a pile of whole tea leaves, fruit beside it" },
+      { src: "/images/tales/09-tray-fruit-and-leaves.jpg", width: 1024, height: 768, caption: "Whole leaf tea vs. trapped tea dust (which do you prefer?)", alt: "A bamboo tray from above with a glass teapot, two cups and a pile of whole tea leaves, fruit beside it" },
       { src: "/images/tales/10-tea-and-lunch.jpg", width: 1024, height: 768, caption: "Nourishment for the mind, body, and spirit!", alt: "A round table with teapots, cups and a tray between two plates of lunch" },
     ],
   },
