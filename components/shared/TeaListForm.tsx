@@ -15,7 +15,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 
 
 const fieldClasses =
-  "w-full rounded-xl border border-stone/40 bg-stage/60 px-4 py-3 font-sans text-base text-cream outline-none transition-colors placeholder:text-stone/80 focus:border-cream/60";
+  "w-full rounded-xl border border-stone/40 bg-stage/60 px-4 py-3 font-sans text-base text-cream outline-none transition-colors placeholder:text-stone/80 focus:border-cream/60 focus-visible:ring-2 focus-visible:ring-jade/70";
 
 /**
  * "Join the Tea List": email only, into the one list both sites share

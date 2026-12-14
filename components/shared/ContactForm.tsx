@@ -36,7 +36,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${SITE.contact.email}`;
 
 const fieldClasses =
-  "w-full rounded-xl border border-stone/25 bg-stage px-4 py-3 font-sans text-base text-cream outline-none transition-colors placeholder:text-stone/80 focus:border-cream/60";
+  "w-full rounded-xl border border-stone/25 bg-stage px-4 py-3 font-sans text-base text-cream outline-none transition-colors placeholder:text-stone/80 focus:border-cream/60 focus-visible:ring-2 focus-visible:ring-jade/70";
 
 function Field({
   id,

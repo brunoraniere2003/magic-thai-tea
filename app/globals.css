@@ -181,6 +181,7 @@ body {
 }
 .phone-field:focus-within {
   border-color: color-mix(in srgb, var(--color-cream) 60%, transparent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-jade) 70%, transparent);
 }
 .phone-field .PhoneInputInput {
   background: transparent;

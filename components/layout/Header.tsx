@@ -132,8 +132,8 @@ export function Header() {
                   {item.label}
                   <span
                     aria-hidden
-                    className={`absolute bottom-0.5 left-0 h-px bg-gold transition-all duration-[400ms] group-hover:w-full ${
-                      current ? "w-full" : "w-0"
+                    className={`absolute bottom-0.5 left-0 h-px w-full origin-left bg-gold transition-transform duration-[400ms] ease-[var(--ease-lux)] group-hover:scale-x-100 ${
+                      current ? "scale-x-100" : "scale-x-0"
                     }`}
                   />
                 </a>
