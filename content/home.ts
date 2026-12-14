@@ -76,6 +76,8 @@ export interface HeroContent {
 export interface LineageItem {
   term: string;
   text: string;
+  /** Shows the Silk & Jade teapot beside it, linking to their section. */
+  partner?: boolean;
 }
 
 export interface LineageContent extends SectionIntro {
@@ -270,6 +272,7 @@ export const HOME: HomeContent = {
       },
       {
         term: "Gongfu tea apprentice",
+        partner: true,
         text: "Trained in Taiwan and Los Angeles. I work directly with growers and importers of high-mountain Taiwanese oolong.",
       },
       {

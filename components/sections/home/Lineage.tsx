@@ -6,11 +6,10 @@ import { SITE } from "@/content/site";
 
 /**
  * "Why me" (spec 039 R5-R6): the lineage as a ruled list (credentials, not
- * steps, so no numbers), and a pointer to the Silk & Jade section.
+ * steps, so no numbers), with the Silk & Jade teapot beside the tea credential, linking to their section.
  */
 export function Lineage() {
   const { lineage } = HOME;
-  const { partner } = SITE;
 
   return (
     <section id="lineage" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 sm:py-28">
@@ -47,7 +46,10 @@ export function Lineage() {
                       +
                     </span>
                   </summary>
-                  <p className="pb-5 font-sans text-base leading-relaxed text-stone">{item.text}</p>
+                  <div className="flex items-start gap-5 pb-5">
+                    <p className="flex-1 font-sans text-base leading-relaxed text-stone">{item.text}</p>
+                    {item.partner ? <PartnerMark /> : null}
+                  </div>
                 </details>
               </li>
             ))}
@@ -55,31 +57,40 @@ export function Lineage() {
 
           <Stagger as="dl" className="hidden border-t border-stone/20 sm:block">
             {lineage.items.map((item) => (
-              <div key={item.term} className="border-b border-stone/20 py-6">
-                <dt className="font-display text-xl text-cream sm:text-2xl">{item.term}</dt>
-                <dd className="mt-2 max-w-prose font-sans text-base leading-relaxed text-stone">
-                  {item.text}
-                </dd>
+              <div key={item.term} className="flex items-center gap-8 border-b border-stone/20 py-6">
+                <div className="flex-1">
+                  <dt className="font-display text-xl text-cream sm:text-2xl">{item.term}</dt>
+                  <dd className="mt-2 max-w-prose font-sans text-base leading-relaxed text-stone">
+                    {item.text}
+                  </dd>
+                </div>
+                {item.partner ? <PartnerMark /> : null}
               </div>
             ))}
           </Stagger>
 
-          {/* The tea partner: their marks and a pointer to their own section
-              below, where they get the space they deserve. */}
-          <Reveal className="mt-8 flex items-center gap-5 border-t border-gold/30 pt-6 sm:mt-12 sm:pt-8">
-            <Image src={partner.logo} alt="" width={44} height={42} className="shrink-0" />
-            <div className="flex flex-col items-start">
-              <p className="label text-gold">{partner.badge}</p>
-              <p className="mt-2 font-display text-base italic leading-relaxed text-stone">
-                {partner.line}
-              </p>
-              <a href="#silk-and-jade" className="link-lux mt-2 font-sans text-sm text-cream">
-                Meet Silk &amp; Jade
-              </a>
-            </div>
-          </Reveal>
         </div>
       </div>
     </section>
+  );
+}
+
+/** The Silk & Jade teapot beside the tea credential: a tap goes to their section. */
+function PartnerMark() {
+  const { partner } = SITE;
+  return (
+    <a
+      href="#silk-and-jade"
+      title={`${partner.name}, ${partner.badge.toLowerCase()}`}
+      className="group shrink-0 rounded-sm p-1 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-gold"
+    >
+      <Image
+        src={partner.logo}
+        alt={`${partner.name}, our tea partner`}
+        width={64}
+        height={62}
+        className="h-auto w-12 transition-transform duration-300 ease-[var(--ease-lux)] group-hover:-translate-y-0.5 sm:w-16"
+      />
+    </a>
   );
 }

@@ -126,7 +126,7 @@ export const SITE: Site = {
     name: "Silk & Jade Teahouse",
     badge: "Official collaboration",
     line: "Premium Taiwanese oolong, poured straight from the source.",
-    footerLine: "Teas sourced from Silk & Jade Teahouse, in official collaboration.",
+    footerLine: "Every cup I pour comes from Silk & Jade, a family-run house of premium Taiwanese oolong.",
     url: "https://www.silkandjade.com/",
     logo: "/images/silk-and-jade-teapot.png",
     wordmark: "/images/silk-and-jade-wordmark.png",

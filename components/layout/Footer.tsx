@@ -1,9 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/content/site";
 import { GONGFU } from "@/content/gongfu";
 import { buildSmsHref } from "@/lib/contact/sms";
 import { CalLink } from "@/components/shared/CalLink";
 import { FooterEggs } from "@/components/eggs/FooterEggs";
+import { buttonClasses } from "@/components/ui/Button";
 
 const linkClasses =
   "inline-flex min-h-11 items-center font-sans text-sm text-stone transition-colors duration-[400ms] hover:text-cream";
@@ -11,8 +13,8 @@ const linkClasses =
 const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
- * Footer (spec 039 R19): every platform one tap away, the tea partner, and the
- * disclaimer with the 988 line, always visible.
+ * Footer (spec 039 R19): the tea partner first, in its own green band, then
+ * every platform one tap away, and the disclaimer with the 988 line.
  */
 export function Footer() {
   const smsHref = buildSmsHref(SITE.contact.sms);
@@ -20,6 +22,41 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 border-t border-stone/15 bg-stage">
+      {/* Silk & Jade, on every page: their marks, the line and two ways in. */}
+      <div className="border-b border-gold/35 bg-[#13241b]">
+        <div className="mx-auto flex max-w-7xl flex-col gap-8 px-6 py-12 sm:py-14 xl:flex-row xl:items-center xl:justify-between xl:gap-12">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <div className="flex items-center gap-4">
+              <Image src={partner.logo} alt="" width={56} height={54} className="shrink-0" />
+              <span
+                role="img"
+                aria-label={partner.name}
+                className="block aspect-[439/47] w-56 shrink-0 bg-cream sm:w-64"
+                style={{
+                  mask: `url(${partner.wordmark}) center / contain no-repeat`,
+                  WebkitMask: `url(${partner.wordmark}) center / contain no-repeat`,
+                }}
+              />
+            </div>
+            <div className="sm:border-l sm:border-gold/30 sm:pl-8">
+              <p className="label text-gold">{partner.badge}</p>
+              <p className="mt-2 max-w-md font-display text-lg italic leading-snug text-cream sm:text-xl">
+                {partner.footerLine.replace("Silk & Jade", "Silk\u00a0&\u00a0Jade")}
+              </p>
+            </div>
+          </div>
+          <div className="flex shrink-0 flex-wrap gap-3">
+            <Link href="/#silk-and-jade" className={buttonClasses("primary")}>
+              Meet Silk &amp; Jade
+            </Link>
+            <a href={partner.url} {...newTab} className={buttonClasses("secondary")}>
+              Visit silkandjade.com
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
       <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="max-w-xs">
           <p className="flex items-center gap-3 font-display text-2xl text-cream">
@@ -29,9 +66,6 @@ export function Footer() {
             {SITE.name}
           </p>
           <p className="mt-3 font-sans text-sm leading-relaxed text-stone">{SITE.tagline}</p>
-          <p className="mt-6 border-t border-gold/30 pt-4 font-display text-sm italic leading-relaxed text-cream/90">
-            {partner.footerLine}
-          </p>
         </div>
 
         <nav aria-label="Footer">
