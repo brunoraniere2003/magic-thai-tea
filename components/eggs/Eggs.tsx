@@ -41,6 +41,8 @@ function isEditable(target: EventTarget | null): boolean {
   );
 }
 
+const AWAY_TITLE = "Tranquility awaits...";
+
 export function Eggs() {
   const router = useRouter();
   const [flights, setFlights] = useState(0);
@@ -51,6 +53,21 @@ export function Eggs() {
     const onBooked = () => setBookings((n) => n + 1);
     window.addEventListener(BOOKED_EVENT, onBooked);
     return () => window.removeEventListener(BOOKED_EVENT, onBooked);
+  }, []);
+
+  // Away from the tab: the title invites them back, then returns.
+  useEffect(() => {
+    let title = document.title;
+    const onVisibility = () => {
+      if (document.hidden) {
+        title = document.title;
+        document.title = AWAY_TITLE;
+      } else if (document.title === AWAY_TITLE) {
+        document.title = title;
+      }
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
   }, []);
 
   // Under the lid.

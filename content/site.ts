@@ -140,8 +140,7 @@ export const SITE: Site = {
     sms: "+14156991715",
   },
   seo: {
-    title:
-      "Private tea and Tai Chi immersion in San Francisco | The Red Flying Dragon",
+    title: "The Red Flying Dragon · Private Tea & Tai Chi",
     description:
       "Private and executive gongfu tea and Yang 37 Tai Chi with Ethan Holtzman. The full ceremony, brought to your home, office or retreat in San Francisco and the Bay Area. Pick a time and book online.",
     url: "https://theredflyingdragon.com",
