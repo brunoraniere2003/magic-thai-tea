@@ -194,7 +194,7 @@ export const HOME: HomeContent = {
   hero: {
     eyebrow: "Ethan Holtzman · San Francisco & the Bay Area",
     // verbatim
-    title: "Private & executive tea and movement immersion",
+    title: "Private & Executive Tea and Movement Immersion",
     // verbatim
     subtitle:
       "Taiwanese gongfu tea and Yang 37 Tai Chi from a Taipei-trained practitioner. I bring the full ceremony to your home, office or retreat. You leave calmer, sharper, and with a practice you keep.",
@@ -211,7 +211,7 @@ export const HOME: HomeContent = {
   },
 
   lineage: {
-    eyebrow: "Why me",
+    eyebrow: "Why Me",
     title: "Where my practice comes from",
     // Brief §4.2, checked against the old About: no conflicts. Items 3 and 4
     // were split into term + line for the list; the wording is his.
@@ -229,7 +229,7 @@ export const HOME: HomeContent = {
         text: "Trained in Taiwan and Los Angeles. I work directly with growers and importers of high-mountain Taiwanese oolong.",
       },
       {
-        term: "East Asian Studies",
+        term: "East Asian Studies, Occidental College",
         text: "A background that lets me explain the history and culture behind every cup, not just pour it.",
       },
     ],
@@ -414,11 +414,14 @@ export const HOME: HomeContent = {
   about: {
     eyebrow: "About",
     title: "About Ethan",
-    // verbatim
+    // Ethan's revision (Dec 2026), tied to what his clients want: focus,
+    // recovery that lasts, real lineage, and a gathering worth hosting.
     paragraphs: [
-      "I'm Ethan Holtzman, a 5th-generation Yang 37 Tai Chi and 4th-generation Whooping White Crane practitioner. I trained in Taipei under my teacher, Sifu Chen, apprenticed in gongfu tea in Taiwan and Los Angeles, and studied East Asian Studies.",
-      "I didn't come to this as a hobby. For a long time my body and my emotions felt out of sync, and peace was hard to find. Tai Chi was the first thing that helped, and martial arts led me to tea. When I brought the two together, I found contentment, community, and a practice I can come back to anywhere.",
-      "Now I get to watch the same thing happen for other people: guests who tear up mid-session because they haven't felt that calm in years. That's why I do this. Heal myself first, then share what worked.",
+      "I'm Ethan Holtzman, a 5th-generation Yang 37 Tai Chi and 4th-generation Whooping White Crane practitioner. I trained in Taipei under my teacher, Sifu Chen, apprenticed in gongfu tea in Taiwan and Los Angeles, and studied East Asian Studies at Occidental College.",
+      "I didn't come to this as a hobby. For a long time my body and my emotions felt out of sync, making both peace and focus hard to find. Tai Chi was the first practice that helped me reconnect, and martial arts led me to the art of tea. When I brought the two together, I found contentment, community, improved focus and cognition, and a practice I can come back to anywhere.",
+      "Now I get to offer just that to others: a calm sense of presence they haven't felt in years, and a clear head that is more resilient to daily distractions.",
+      "For hosts, leaders and their teams, a session is a structured, screen-free reset with no awkward small talk, rooted in an authentic lineage your guests will remember. And where a spa day wears off by Monday, everyone leaves with a lifelong toolkit for stress, balance and focus.",
+      "That is why I do this. That is the power of Tai Chi and tea.",
     ],
     image: {
       src: "/images/tea/tea-room.jpg",

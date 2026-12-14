@@ -6,7 +6,8 @@ import { HOME } from "@/content/home";
 
 /**
  * The hero (spec 039 R4): the offer in large type, then the page's one bold
- * move, a tea setup in a full-bleed cinemascope band between two brass rules.
+ * move, a tea setup in a full-bleed band between two brass rules. 5:3 on
+ * tablets and laptops keeps the whole photo, hat to tea tray, in frame.
  * Server-rendered; the photo is the LCP image, so it loads with priority.
  */
 export function Hero() {
@@ -47,14 +48,14 @@ export function Hero() {
 
       {/* The bold move: one wide film still, edge to edge. */}
       <figure className="relative mt-12 border-y border-gold/35 sm:mt-16">
-        <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink sm:aspect-[2/1] lg:aspect-[2.39/1]">
+        <div className="relative aspect-[4/3] w-full overflow-hidden bg-ink sm:aspect-[5/3]">
           <Image
             src={image.src}
             alt={image.alt}
             fill
             priority
             sizes="100vw"
-            className="object-cover object-[50%_60%] sm:object-[50%_88%]"
+            className="object-cover object-[50%_40%]"
           />
           <div aria-hidden className="hero-steam" />
         </div>

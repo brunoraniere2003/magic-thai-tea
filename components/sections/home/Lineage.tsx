@@ -6,7 +6,7 @@ import { SITE } from "@/content/site";
 
 /**
  * "Why me" (spec 039 R5-R6): the lineage as a ruled list (credentials, not
- * steps, so no numbers), and the Silk & Jade endorsement as a quiet seal.
+ * steps, so no numbers), and the Silk & Jade collaboration with their logo.
  */
 export function Lineage() {
   const { lineage } = HOME;
@@ -43,26 +43,42 @@ export function Lineage() {
             ))}
           </Stagger>
 
-          {/* The tea partner: a mark of quality, kept small (brief §4.2a). */}
+          {/* The tea partner: their own marks and a link, so guests can see the
+              source is real (brief §4.2a). */}
           <Reveal className="mt-10 flex items-start gap-5">
-            {partner.logo ? (
-              <Image src={partner.logo} alt="" width={56} height={56} className="shrink-0" />
-            ) : (
-              <span
-                aria-hidden
-                className="flex size-14 shrink-0 items-center justify-center border border-gold/60 outline outline-1 outline-offset-[3px] outline-gold/30 font-display text-xl text-gold"
-                lang="zh-Hant"
-              >
-                茶
-              </span>
-            )}
+            <a
+              href={partner.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${partner.name} (opens in a new tab)`}
+              className="shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-jade"
+            >
+              <Image src={partner.logo} alt="" width={56} height={54} />
+            </a>
             <div>
               <p className="font-display text-lg tracking-[0.06em] text-cream [font-variant-caps:small-caps]">
                 {partner.badge}
               </p>
-              <p className="mt-2 max-w-md font-display text-base italic leading-relaxed text-stone">
+              <span
+                role="img"
+                aria-label="Silk & Jade logo"
+                className="mt-3 block aspect-[439/47] w-44 bg-cream"
+                style={{
+                  mask: `url(${partner.wordmark}) center / contain no-repeat`,
+                  WebkitMask: `url(${partner.wordmark}) center / contain no-repeat`,
+                }}
+              />
+              <p className="mt-3 max-w-md font-display text-base italic leading-relaxed text-stone">
                 {partner.line}
               </p>
+              <a
+                href={partner.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-3 inline-block font-sans text-sm text-jade underline decoration-jade/40 underline-offset-4 transition-colors hover:decoration-jade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade"
+              >
+                Visit silkandjade.com
+              </a>
             </div>
           </Reveal>
         </div>

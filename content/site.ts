@@ -72,14 +72,17 @@ export interface Site {
   };
   /**
    * The tea partner. Written approval from the owner (brief §4.2a). `logo` is
-   * empty until Ethan sends the file: then the mark shows beside the text.
+   * their gold teapot mark; `wordmark` their name, black on transparent, drawn
+   * in the theme's text color as a mask (so it reads in light and dark).
    */
   partner: {
     name: string;
     badge: string;
     line: string;
     footerLine: string;
+    url: string;
     logo: string;
+    wordmark: string;
   };
   /** The one allowed negative on the site (brief §4.9). Always visible. */
   disclaimer: string;
@@ -94,7 +97,7 @@ export const SITE: Site = {
     "Private gongfu tea and Yang 37 Tai Chi with Ethan Holtzman, in San Francisco and the Bay Area.",
   nav: [
     { label: "Book", href: "#book" },
-    { label: "Why me", href: "#lineage" },
+    { label: "Why Me", href: "#lineage" },
     { label: "Reviews", href: "#testimonials" },
     { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
@@ -119,10 +122,12 @@ export const SITE: Site = {
   },
   partner: {
     name: "Silk & Jade Teahouse",
-    badge: "Endorsed by Silk & Jade Teahouse",
-    line: "Every tea I pour is sourced from Silk & Jade Teahouse and served with the house's blessing.",
-    footerLine: "Teas sourced from Silk & Jade Teahouse, with their endorsement.",
-    logo: "",
+    badge: "Official Silk & Jade collaboration",
+    line: "Every tea I pour comes straight from Silk & Jade Teahouse, the boutique house for premium Taiwanese oolong, and is served in official collaboration with them.",
+    footerLine: "Teas sourced from Silk & Jade Teahouse, in official collaboration.",
+    url: "https://www.silkandjade.com/",
+    logo: "/images/silk-and-jade-teapot.png",
+    wordmark: "/images/silk-and-jade-wordmark.png",
   },
   disclaimer:
     "Sessions are tea, movement and conversation. They aren't psychotherapy, medical treatment or crisis care, and they're not a substitute for a licensed professional.",

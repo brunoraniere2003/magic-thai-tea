@@ -114,9 +114,9 @@ describe("HOME content", () => {
     }
   });
 
-  it("lists four credentials and tells Ethan's story in three paragraphs", () => {
+  it("lists four credentials and tells Ethan's story in five paragraphs", () => {
     expect(HOME.lineage.items).toHaveLength(4);
-    expect(HOME.about.paragraphs).toHaveLength(3);
+    expect(HOME.about.paragraphs).toHaveLength(5);
     for (const image of [HOME.hero.image, HOME.lineage.image, HOME.about.image]) {
       expect(image.src).toMatch(/^\/images\//);
       expect(image.alt).toBeTruthy();
