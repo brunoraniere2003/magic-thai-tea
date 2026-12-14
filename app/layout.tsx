@@ -45,14 +45,14 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: SITE.seo.title,
     description: SITE.seo.description,
-    // /og.png - 1200×630 social image (provided by the owner).
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.name }],
+    // New filename when the image changes: phones cache previews by URL.
+    images: [{ url: "/og-v2.png", width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.seo.title,
     description: SITE.seo.description,
-    images: ["/og.png"],
+    images: ["/og-v2.png"],
   },
 };
 
