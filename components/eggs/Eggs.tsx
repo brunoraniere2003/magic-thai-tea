@@ -41,7 +41,7 @@ function isEditable(target: EventTarget | null): boolean {
   );
 }
 
-const AWAY_TITLE = "Tranquility awaits...";
+const AWAY_TITLE = "Your tea's getting cold 🍵";
 
 export function Eggs() {
   const router = useRouter();
