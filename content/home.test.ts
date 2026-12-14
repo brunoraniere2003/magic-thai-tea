@@ -10,7 +10,7 @@ import { isReady } from "@/components/sections/home/StarterKits";
  *
  * Copy we wrote ourselves around his: no em dashes, no negatives (brief §2).
  */
-const { book, howItWorks } = HOME;
+const { book, bookingPolicy } = HOME;
 const AUTHORED = JSON.stringify([
   HOME.hero.eyebrow,
   HOME.hero.cta,
@@ -34,9 +34,7 @@ const AUTHORED = JSON.stringify([
   book.bespoke.meta,
   book.bespoke.price,
   book.virtual.name,
-  howItWorks.eyebrow,
-  howItWorks.title,
-  howItWorks.policyTitle,
+  bookingPolicy.title,
   HOME.testimonialsHeading,
   HOME.tales,
   HOME.silkAndJade,
@@ -79,9 +77,8 @@ describe("HOME content", () => {
     expect(book.bespoke.eventType).toBe("Bespoke Event / Wedding");
   });
 
-  it("explains booking in three steps and keeps the five policy lines", () => {
-    expect(howItWorks.steps).toHaveLength(3);
-    expect(howItWorks.policy).toHaveLength(5);
+  it("keeps the five policy lines", () => {
+    expect(bookingPolicy.items).toHaveLength(5);
   });
 
   it("keeps our own copy free of em dashes and negatives", () => {

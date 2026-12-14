@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { SITE } from "@/content/site";
+import { HOME } from "@/content/home";
 import { GONGFU } from "@/content/gongfu";
 import { buildSmsHref } from "@/lib/contact/sms";
 import { CalLink } from "@/components/shared/CalLink";
@@ -14,7 +15,8 @@ const newTab = { target: "_blank", rel: "noopener noreferrer" } as const;
 
 /**
  * Footer (spec 039 R19): the tea partner first, in its own green band, then
- * every platform one tap away, and the disclaimer with the 988 line.
+ * every platform one tap away, the booking policy, and the disclaimer with
+ * the 988 line.
  */
 export function Footer() {
   const smsHref = buildSmsHref(SITE.contact.sms);
@@ -122,6 +124,22 @@ export function Footer() {
                 Book a 15-min call
               </CalLink>
             </li>
+          </ul>
+        </div>
+      </div>
+
+      {/* The booking policy, on every page: lined up with the columns above,
+          refunds on the first row, the practical notes on the second. */}
+      <div id="booking-policy" className="border-t border-stone/10">
+        <div className="mx-auto grid max-w-7xl gap-5 px-6 py-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
+          <h2 className="label text-gold">{HOME.bookingPolicy.title}</h2>
+          <ul className="grid gap-x-12 gap-y-3 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
+            {HOME.bookingPolicy.items.map((item) => (
+              <li key={item} className="flex gap-3 font-sans text-sm leading-relaxed text-stone">
+                <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-gold/70" />
+                {item}
+              </li>
+            ))}
           </ul>
         </div>
       </div>

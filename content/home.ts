@@ -142,10 +142,10 @@ export interface BookContent extends SectionIntro {
   };
 }
 
-export interface HowItWorksContent extends SectionIntro {
-  steps: string[];
-  policyTitle: string;
-  policy: string[];
+/** The booking policy, shown in the footer on every page. */
+export interface BookingPolicyContent {
+  title: string;
+  items: string[];
 }
 
 /** Experience tags from the brief. Empty = not tagged yet (the tag is hidden). */
@@ -224,7 +224,7 @@ export interface HomeContent {
   hero: HeroContent;
   lineage: LineageContent;
   book: BookContent;
-  howItWorks: HowItWorksContent;
+  bookingPolicy: BookingPolicyContent;
   testimonialsHeading: SectionIntro;
   testimonials: Testimonial[];
   tales: TalesContent;
@@ -317,7 +317,7 @@ export const HOME: HomeContent = {
         },
       ],
       note: "Prices are for your whole group. Tea snacks are always on the table.",
-      // From the booking policy below, said where the buttons are.
+      // From the booking policy (in the footer), said where the buttons are.
       reassurance:
         "Pick a time, then pay securely to confirm. Full refund if you cancel 72 hours or more ahead.",
       review: "Doug Richard",
@@ -350,18 +350,10 @@ export const HOME: HomeContent = {
     },
   },
 
-  howItWorks: {
-    eyebrow: "How it works",
-    title: "How booking works",
+  bookingPolicy: {
+    title: "Booking policy",
     // verbatim
-    steps: [
-      "Pick a time that works for you.",
-      "Pay securely to confirm.",
-      "I arrive with everything. Blankets and pillows provided for a comfortable rest.",
-    ],
-    policyTitle: "Booking policy",
-    // verbatim
-    policy: [
+    items: [
       "Cancel 72 hours or more ahead for a full refund.",
       "Inside 72 hours, you get one free reschedule.",
       "Missed sessions are non-refundable.",

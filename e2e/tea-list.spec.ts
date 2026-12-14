@@ -53,7 +53,6 @@ test("the page carries the sections in the brief's order", async ({ page }) => {
     "top",
     "lineage",
     "book",
-    "how",
     "testimonials",
     "tales",
     "silk-and-jade",
@@ -65,15 +64,19 @@ test("the page carries the sections in the brief's order", async ({ page }) => {
   ]);
 });
 
-test("prices sit only in the booking section and its policy", async ({ page }) => {
+test("prices sit only in the booking section and the footer's booking policy", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
 
   await expect(page.locator("main")).not.toContainText(/magic/i);
   const pricesElsewhere = await page.evaluate(() =>
     [...document.querySelectorAll("header, footer, main > section, dialog")]
-      .filter((el) => el.id !== "book" && el.id !== "how")
-      .map((el) => el.textContent ?? "")
+      .filter((el) => el.id !== "book")
+      .map((el) => {
+        const copy = el.cloneNode(true) as Element;
+        copy.querySelector("#booking-policy")?.remove();
+        return copy.textContent ?? "";
+      })
       .filter((text) => /\$\s?\d/.test(text)),
   );
   expect(pricesElsewhere).toEqual([]);
@@ -90,8 +93,10 @@ test("the booking policy is readable on a phone", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto("/");
 
-  // The policy sits in "How it works", always open.
-  await expect(page.locator("#how").getByText(HOME.howItWorks.policy[0])).toBeVisible();
+  // The policy sits in the footer, always open.
+  const policy = page.locator("#booking-policy").getByText(HOME.bookingPolicy.items[0]);
+  await policy.scrollIntoViewIfNeeded();
+  await expect(policy).toBeVisible();
 
   // Nothing may push the page sideways.
   const overflow = await page.evaluate(
