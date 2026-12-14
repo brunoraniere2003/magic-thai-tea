@@ -424,8 +424,8 @@ export const HOME: HomeContent = {
       "That is why I do this. That is the power of Tai Chi and tea.",
     ],
     image: {
-      src: "/images/tea/tea-room.jpg",
-      alt: "Ethan's tea room in San Francisco: woven lanterns over a wooden tea table set with clay teapots and cups, a cushioned chair and pillows",
+      src: "/images/tea/ethan-serving-tea.jpg",
+      alt: "Ethan smiling behind a tea table at home, pouring from a dragon-painted clay teapot and gesturing to a spread of cups, pitchers and teapots",
     },
   },
 

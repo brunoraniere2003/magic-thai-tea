@@ -29,19 +29,16 @@ export function Hero() {
           <p className="max-w-md font-sans text-base leading-relaxed text-stone sm:text-lg">
             {subtitle}
           </p>
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-6">
+          <div className="flex flex-col items-start gap-5">
             <AnchorLink href={cta.href} className={buttonClasses("primary", "px-10")}>
               {cta.label}
             </AnchorLink>
-            <p className="font-sans text-sm text-stone">
-              {teamLink.lead}{" "}
-              <CalLink
-                href={teamLink.href}
-                className="text-jade underline decoration-jade/40 underline-offset-4 transition-colors hover:decoration-jade focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-jade"
-              >
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <p className="font-sans text-sm text-stone">{teamLink.lead}</p>
+              <CalLink href={teamLink.href} className={buttonClasses("secondary")}>
                 {teamLink.label}
               </CalLink>
-            </p>
+            </div>
           </div>
         </div>
       </div>
