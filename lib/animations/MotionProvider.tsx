@@ -8,6 +8,9 @@ import { useReducedMotion } from "@/lib/hooks/useReducedMotion";
 import { useDeviceTier } from "@/lib/hooks/useDeviceTier";
 import { shouldEnableSmoothScroll } from "./motionMode";
 
+/** ScrollTrigger's own default. */
+const AUTO_REFRESH = "visibilitychange,DOMContentLoaded,load,resize";
+
 /**
  * Global motion provider: smooth scroll (Lenis) + GSAP ScrollTrigger, driven by
  * a SINGLE gsap ticker (no competing rAF). Gated off for reduced-motion /
@@ -19,17 +22,31 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
   const tier = useDeviceTier();
   const enabled = shouldEnableSmoothScroll({ reducedMotion, tier });
 
+  // Reduced motion leaves ScrollTrigger with nothing to drive, but it would
+  // still re-measure when the page finishes loading, from an outdated scroll
+  // position, and drop the visitor back at the top. Turn that off.
+  useEffect(() => {
+    if (!reducedMotion) return;
+    gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ autoRefreshEvents: "none" });
+    return () => ScrollTrigger.config({ autoRefreshEvents: AUTO_REFRESH });
+  }, [reducedMotion]);
+
   useEffect(() => {
     if (!enabled) return;
 
     // Scroll-driven scenes (the card deck, etc.) must always play from their
     // start. Don't let the browser restore a mid-page scroll on reload - that
     // would resume with the deck already spread/flipped. Pin to the top before
-    // Lenis reads the initial scroll position.
+    // Lenis reads the initial scroll position. A link to a section (/#reviews)
+    // stays where the browser put it.
+    const hashTarget = window.location.hash
+      ? document.getElementById(window.location.hash.slice(1))
+      : null;
     if ("scrollRestoration" in history) {
       history.scrollRestoration = "manual";
     }
-    window.scrollTo(0, 0);
+    if (!hashTarget) window.scrollTo(0, 0);
 
     gsap.registerPlugin(ScrollTrigger);
 
@@ -47,17 +64,17 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
     window.addEventListener("resize", refresh);
     // A link to a section (/#contact, e.g. from /gongfu-tea-san-francisco)
     // still lands on it: jump there once the layout has settled.
-    const hashTarget = window.location.hash
-      ? document.getElementById(window.location.hash.slice(1))
-      : null;
+    let active = true;
     (document.fonts?.ready ?? Promise.resolve())
       .then(() => {
+        if (!active) return;
         refresh();
         if (hashTarget) lenis.scrollTo(hashTarget, { immediate: true });
       })
       .catch(() => {});
 
     return () => {
+      active = false;
       gsap.ticker.remove(tick);
       window.removeEventListener("resize", refresh);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());

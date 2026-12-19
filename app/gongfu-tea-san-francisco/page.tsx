@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     url: GONGFU.path,
     title: GONGFU.seoTitle,
     description: GONGFU.seoDescription,
-    images: ["/og-v2.png"],
+    images: ["/og-v3.jpg"],
   },
 };
 

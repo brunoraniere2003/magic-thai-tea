@@ -98,7 +98,7 @@ export const SITE: Site = {
   nav: [
     { label: "Book", href: "#book" },
     { label: "Why Me", href: "#lineage" },
-    { label: "Reviews", href: "#testimonials" },
+    { label: "Reviews", href: "#reviews" },
     { label: "Gallery", href: "#tales" },
     { label: "Silk & Jade", href: "#silk-and-jade" },
     { label: "About", href: "#about" },
@@ -140,9 +140,9 @@ export const SITE: Site = {
     sms: "+14156991715",
   },
   seo: {
-    title: "The Red Flying Dragon · Private Tea & Tai Chi",
+    title: "The Red Flying Dragon · Private gongfu tea ceremony San Francisco",
     description:
-      "Private and executive gongfu tea and Yang 37 Tai Chi with Ethan Holtzman. The full ceremony, brought to your home, office or retreat in San Francisco and the Bay Area. Pick a time and book online.",
+      "Private gongfu tea ceremony San Francisco and the Bay Area, with Ethan Holtzman. Taiwanese oolong and Yang 37 Tai Chi at your home, office or event, from $130.",
     url: "https://theredflyingdragon.com",
   },
 };

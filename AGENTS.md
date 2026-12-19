@@ -20,7 +20,7 @@ This repo is the live site **theredflyingdragon.com**. Ethan edits it with Claud
 
 | To change | Edit |
 |---|---|
-| Home page text: hero, Why me, the three ways to book and their prices, How booking works + policy, reviews (with their experience tags), Taste it first, About, Tai Chi classes, contact, Tea List, tea starter kits (hidden until `enabled: true`) | `content/home.ts` |
+| Home page text: hero, Why me, the three ways to book and their prices, How booking works + policy, reviews (with their experience tags), Taste it first, About, contact, Tea List, tea starter kits (hidden until `enabled: true`) | `content/home.ts` |
 | Site name, header links + phone menu, the "Pick a time" button, the Cal.com booking links (`SITE.cal`), the team-event price, the Silk & Jade lines, the disclaimer and 988 line, the Tea List destination, contact email/SMS, Instagram and The Third Steep links, SEO | `content/site.ts` |
 | The gongfu tea page | `content/gongfu.ts` |
 | Easter eggs (dragon, secret word, gong, third steep, console teapot) and the family-and-friends page | `components/eggs/`, `app/inner-room/page.tsx` |

@@ -19,12 +19,16 @@ test("tea list accepts a signup and confirms it", async ({ page }) => {
   await page.waitForLoadState("networkidle");
 
   const form = page.locator("#tea-list");
+  await form.getByLabel(HOME.teaList.nameLabel).fill("Jane");
   await form.getByLabel(HOME.teaList.emailLabel).fill("jane@example.com");
+  await form.getByLabel(HOME.teaList.gatheringsLabel).check();
   await form.getByRole("button", { name: HOME.teaList.buttonLabel }).click();
 
   await expect(page.getByText(HOME.teaList.successMessage)).toBeVisible();
   expect(new URLSearchParams(sent).get("form-name")).toBe("tea-list");
   expect(new URLSearchParams(sent).get("email")).toBe("jane@example.com");
+  expect(new URLSearchParams(sent).get("name")).toBe("Jane");
+  expect(new URLSearchParams(sent).get("gatherings")).toBe("yes");
 });
 
 test("tea list refuses a malformed email and asks again", async ({ page }) => {
@@ -53,12 +57,11 @@ test("the page carries the sections in the brief's order", async ({ page }) => {
     "top",
     "lineage",
     "book",
-    "testimonials",
+    "reviews",
     "tales",
     "silk-and-jade",
     "free",
     "about",
-    "classes",
     "contact",
     "tea-list",
   ]);
@@ -94,7 +97,7 @@ test("the booking policy is readable on a phone", async ({ page }) => {
   await page.goto("/");
 
   // The policy sits in the footer, always open.
-  const policy = page.locator("#booking-policy").getByText(HOME.bookingPolicy.items[0]);
+  const policy = page.locator("#booking-policy").getByText(HOME.bookingPolicy.groups[0].items[0]);
   await policy.scrollIntoViewIfNeeded();
   await expect(policy).toBeVisible();
 

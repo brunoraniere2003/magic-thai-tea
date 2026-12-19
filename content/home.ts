@@ -10,6 +10,7 @@
  * something IS. The one negative on the site is the footer disclaimer
  * (SITE.disclaimer). content/home.test.ts checks this.
  */
+import type { EventType } from "@/lib/contact/validateContactForm";
 import { SITE } from "./site";
 
 export interface HeroCta {
@@ -67,7 +68,7 @@ export interface HeroContent {
   title: string;
   subtitle: string;
   cta: HeroCta;
-  /** The second button, beside "Pick a time": the free 15-minute call. */
+  /** The second button, beside "Book a session": the free 15-minute call. */
   teamLink: HeroCta;
   /** The page's one bold image: a tea setup, cropped wide. */
   image: PracticeImage;
@@ -100,42 +101,41 @@ export interface Tasting {
   pick?: string;
 }
 
-/** A review shown beside a way to book: the name of one of HOME.testimonials. */
-export type ReviewBy = string;
-
 export interface BookContent extends SectionIntro {
   privateResidences: {
     name: string;
     meta: string[];
     body: string;
+    /** One line above the tastings: who it's for and what the price covers. */
+    helper: string;
     tastings: Tasting[];
     note: string;
-    /** Under the tastings, next to the buttons: how paying and refunds work. */
+    /** Under the tastings, next to the buttons: how paying and moving work. */
     reassurance: string;
-    review: ReviewBy;
   };
   executive: {
     name: string;
     meta: string;
     body: string;
+    /** So people can picture a session before they book. */
+    feelsLike: { title: string; body: string };
     /** Shown after the terms that come from SITE.gathering. */
     extraTerm: { figure: string; label: string };
     cta: HeroCta;
-    after: string;
     /** For planners who would rather write: the contact form, preset. */
-    writeLink: { label: string; eventType: string };
-    review: ReviewBy;
+    writeLink: { label: string; eventType: EventType };
   };
   bespoke: {
     name: string;
     meta: string;
     body: string;
     price: string;
+    /** Opens the 15-minute call. */
     cta: HeroCta;
-    /** The contact form's event type, preset when the button is clicked. */
-    eventType: string;
   };
   virtual: {
+    /** Off = hidden here, in the booking policy and in the contact form. */
+    enabled: boolean;
     name: string;
     body: string;
     cta: { label: string; cal: CalEvent };
@@ -145,7 +145,7 @@ export interface BookContent extends SectionIntro {
 /** The booking policy, shown in the footer on every page. */
 export interface BookingPolicyContent {
   title: string;
-  items: string[];
+  groups: { title: string; items: string[] }[];
 }
 
 /** Experience tags from the brief. Empty = not tagged yet (the tag is hidden). */
@@ -177,14 +177,6 @@ export interface AboutContent {
   image: PracticeImage;
 }
 
-export interface CalendarContent {
-  eyebrow: string;
-  title: string;
-  body: string;
-  /** The class times don't link anywhere; this is how someone joins. */
-  joinCta: HeroCta;
-}
-
 export interface ContactContent extends SectionIntro {
   /** Shown after a successful send, in Ethan's voice. */
   successMessage: string;
@@ -194,7 +186,9 @@ export interface TeaListContent {
   eyebrow: string;
   title: string;
   body: string;
+  nameLabel: string;
   emailLabel: string;
+  gatheringsLabel: string;
   buttonLabel: string;
   successMessage: string;
   errorMessage: string;
@@ -232,20 +226,25 @@ export interface HomeContent {
   tasteFirst: TasteFirstContent;
   starterKits: StarterKitsContent;
   about: AboutContent;
-  classesCalendar: CalendarContent;
   contact: ContactContent;
   teaList: TeaListContent;
 }
+
+/**
+ * Virtual sessions, hidden for now (Ethan, 2026-12-18). Set to true to bring
+ * back the booking strip, its policy lines and the contact form option.
+ */
+const VIRTUAL_SESSIONS: boolean = false;
 
 export const HOME: HomeContent = {
   hero: {
     eyebrow: "Ethan Holtzman · San Francisco & the Bay Area",
     // verbatim
     title: "Private & Executive Tea and Movement Immersion",
-    // verbatim
+    // Ethan's pick, 2026-12-18
     subtitle:
-      "Taiwanese gongfu tea and Yang 37 Tai Chi from a Taipei-trained practitioner. I bring the full ceremony to your home, office or retreat. You leave calmer, sharper, and with a practice you keep.",
-    cta: { label: "Pick a time", href: "#book" },
+      "Taiwanese gongfu tea and Yang 37 Tai Chi from a Taipei-trained practitioner. I bring the full ceremony to your home, office or retreat. You leave calmer, with a practice you can keep.",
+    cta: { label: "Book a session", href: "#book" },
     teamLink: {
       label: "Book a 15-min call",
       href: SITE.cal.introCall,
@@ -295,9 +294,15 @@ export const HOME: HomeContent = {
       "I bring the entire ceremonial setup, rare teas and instruction to you. Nothing for you to plan.",
     privateResidences: {
       name: "Private residences",
-      meta: ["1–5 guests", "At my tea room in SF or your home", "Tai Chi optional"],
+      meta: [
+        "1–5 guests",
+        "At my tea room in SF or your home",
+        "Tai Chi optional",
+      ],
+      body: "A gongfu tea ceremony, poured for you and your friends. People put their phones down, talk, and leave calmer than they arrived.",
       // verbatim
-      body: "A gongfu tea ceremony at home, for you and up to four guests. An hour of real stillness that leaves your attention sharper for the rest of the week.",
+      helper:
+        "For you and up to 4 friends, at my SF tea room or your home. Prices are for the whole group.",
       tastings: [
         { name: "Quiet Cup", length: "45 min", poured: "One oolong", price: 130, cal: "quietCup" },
         {
@@ -316,33 +321,37 @@ export const HOME: HomeContent = {
           cal: "fullTemple",
         },
       ],
-      note: "Prices are for your whole group. Tea snacks are always on the table.",
+      note: "Tea snacks are always on the table.",
       // From the booking policy (in the footer), said where the buttons are.
       reassurance:
-        "Pick a time, then pay securely to confirm. Full refund if you cancel 72 hours or more ahead.",
-      review: "Doug Richard",
+        "Pick a time, then pay securely to confirm. With 48 hours' notice, reschedule free or cancel for a full credit.",
     },
     executive: {
       name: "Executive retreats",
-      meta: "Teams and offsites, 6+ guests",
-      // verbatim
-      body: "A high-trust alternative to the usual team dinner or golf day. Shared stillness, guided Tai Chi and rare oolongs break down status barriers and keep a team aligned long after the retreat ends.",
+      meta: "Groups of 6–40, at your office or a venue",
+      body: "An alternative to the usual team dinner or golf day. Rare oolongs, guided Tai Chi and two hours away from screens give your team time to actually talk.",
+      feelsLike: {
+        title: "What a session feels like",
+        // verbatim
+        body: "Gongfu tea is a hands-on tasting experience rooted in Taiwanese tradition. I brew high-mountain oolongs and other fine teas live, in many short rounds, and walk guests through how each steep changes. It works well as a calm centerpiece for team offsites, client events, and wellness programs, because it gets people off their screens and into real conversation. No tea knowledge needed. Guests just sit, sip, and enjoy.",
+      },
       extraTerm: { figure: "Tai Chi", label: "optional" },
       cta: { label: "Book a 15-min call", href: SITE.cal.introCall },
-      after: "Then I send a written proposal.",
-      writeLink: { label: "Or send me the details", eventType: "Executive Retreat" },
-      review: "Cathy Cao",
+      writeLink: {
+        label: "Or send me the details",
+        eventType: "Team / corporate",
+      },
     },
     bespoke: {
       name: "Bespoke events",
-      meta: "Weddings, milestone dinners, venue residencies",
-      // verbatim
-      body: "A grounding ritual your guests will talk about for years, paired with rare single-origin teas they can't simply buy online.",
-      price: "Quoted per event.",
-      cta: { label: "Plan your event", href: "#contact" },
-      eventType: "Bespoke Event / Wedding",
+      meta: "San Francisco & the Bay Area",
+      body: "A grounding ritual your guests will talk about for years, paired with rare single-origin teas.",
+      price:
+        "Weddings, milestone dinners and venue residencies from $1,500. Every event gets a custom quote.",
+      cta: { label: "Plan an event", href: SITE.cal.introCall },
     },
     virtual: {
+      enabled: VIRTUAL_SESSIONS,
       name: "Virtual sessions",
       // verbatim
       body: "From anywhere: a private video session of 1–2 hours, with a tasting set mailed ahead so we brew the same tea. $210 for up to 5 screens. Book at least 7 days ahead so your tea arrives in time.",
@@ -352,13 +361,43 @@ export const HOME: HomeContent = {
 
   bookingPolicy: {
     title: "Booking policy",
-    // verbatim
-    items: [
-      "Cancel 72 hours or more ahead for a full refund.",
-      "Inside 72 hours, you get one free reschedule.",
-      "Missed sessions are non-refundable.",
-      "For locations beyond 15 miles of San Francisco, a travel fee of $25 plus $1 per mile applies.",
-      "Everyone is welcome; tea knowledge is optional.",
+    // verbatim (2026-12-18). The four paid Cal.com events state the same rules
+    // and enforce them in their settings: change both together.
+    groups: [
+      {
+        title: VIRTUAL_SESSIONS
+          ? "Private and virtual sessions"
+          : "Private sessions",
+        items: [
+          "Payment is due at booking.",
+          "Need to move it? Reschedule free with 48 hours' notice.",
+          "Cancel with 48+ hours' notice and you'll get a full credit toward a future session, good for 6 months.",
+          "Within 48 hours, sessions are non-refundable and can't be rescheduled. You're welcome to send a friend in your place.",
+          "If I have to cancel, you get a full refund.",
+          ...(VIRTUAL_SESSIONS
+            ? [
+                "Virtual sessions: once your tea set has shipped, it's yours to keep either way.",
+              ]
+            : []),
+        ],
+      },
+      {
+        title: "Team sessions, weddings and events",
+        items: [
+          "A 50% non-refundable deposit holds your date.",
+          "The balance is due 14 days before the event.",
+          "Reschedule once, free, with 14+ days' notice, subject to availability.",
+          "Inside 14 days, the full amount is due.",
+          "If I have to cancel, you get a full refund, deposit included.",
+        ],
+      },
+      {
+        title: "Travel",
+        items: [
+          "Beyond 15 miles of SF, $25 + $1 per mile.",
+          "Everyone is welcome; tea knowledge is optional.",
+        ],
+      },
     ],
   },
 
@@ -407,7 +446,7 @@ export const HOME: HomeContent = {
     {
       quote:
         "Ethan gives a meticulous and mesmerizing tea ceremony. I learned so much about tea and how preparation affects the taste. He is funny, engaging, and happy to answer every question.",
-      name: "Mary T.",
+      name: "Mary",
       tag: "",
     },
   ],
@@ -419,16 +458,77 @@ export const HOME: HomeContent = {
     title: "Tales from the tea table",
     intro: "Living rooms, long tables and one park bench. Tap a photo to see it large.",
     photos: [
-      { src: "/images/tales/01-welcome-bay-window.jpg", width: 1024, height: 768, caption: "You're just in time for tea!", alt: "Ethan, arms open, behind a round table set with two gongfu trays, persimmons, an apple and a red cloth" },
-      { src: "/images/tales/02-fire-table-evening.jpg", width: 768, height: 1024, caption: "Ooooo...mystical...", alt: "Ethan in a red silk jacket behind a carved tea tray, a fire glowing in the table below" },
-      { src: "/images/tales/03-guests-at-the-long-table.jpg", width: 1024, height: 768, caption: "Tea and smiles. What more could we want?", alt: "Four guests smiling around a long table of teapots and cups, Ethan making a peace sign" },
-      { src: "/images/tales/04-teaching-at-the-tray.jpg", width: 768, height: 1024, caption: "Once the beads are out, you know it's tea time.", alt: "Ethan in mala beads pouring at a bamboo tray, cups set out along a painted runner" },
-      { src: "/images/tales/05-table-from-above.jpg", width: 768, height: 1024, caption: "A wonderful session with the owner @Millay in Mission Dolores", alt: "A tea table from above: a bamboo tray, four cups on wooden saucers and a dragon at the end of the runner" },
-      { src: "/images/tales/06-pouring-and-laughing.jpg", width: 768, height: 1024, caption: "Left and Right brain coherence? Count me in! Allow me to demostrate the special technique.", alt: "Ethan laughing as he pours hot water into a glass pitcher, a second flask in his other hand" },
-      { src: "/images/tales/07-cups-around-the-dragon.jpg", width: 1200, height: 1600, caption: "In Aetherton with the tech bros? Tea doesn't discriminate!", alt: "Three white cups on wooden saucers before a dragon figure, persimmons, an apple and a gaiwan on a dark round table" },
-      { src: "/images/tales/08-tea-on-a-park-bench.jpg", width: 1024, height: 768, caption: "Nature Tea Time with Pwo Pwo :)", alt: "A guest in a red jacket on a park bench beside a small tea setup and two flasks" },
-      { src: "/images/tales/09-tray-fruit-and-leaves.jpg", width: 1024, height: 768, caption: "Whole leaf tea vs. trapped tea dust (which do you prefer?)", alt: "A bamboo tray from above with a glass teapot, two cups and a pile of whole tea leaves, fruit beside it" },
-      { src: "/images/tales/10-tea-and-lunch.jpg", width: 1024, height: 768, caption: "Nourishment for the mind, body, and spirit!", alt: "A round table with teapots, cups and a tray between two plates of lunch" },
+      {
+        src: "/images/tales/01-welcome-bay-window.jpg",
+        width: 1024,
+        height: 768,
+        caption: "You're just in time for tea!",
+        alt: "Ethan, arms open, behind a round table set with two gongfu trays, persimmons, an apple and a red cloth",
+      },
+      {
+        src: "/images/tales/02-fire-table-evening.jpg",
+        width: 768,
+        height: 1024,
+        caption: "Ooooo...mystical...",
+        alt: "Ethan in a red silk jacket behind a carved tea tray, a fire glowing in the table below",
+      },
+      {
+        src: "/images/tales/03-guests-at-the-long-table.jpg",
+        width: 1024,
+        height: 768,
+        caption: "Tea and smiles. What more could we want?",
+        alt: "Three guests and Ethan smiling along a long table of teapots and cups, Ethan making a peace sign",
+      },
+      {
+        src: "/images/tales/04-teaching-at-the-tray.jpg",
+        width: 768,
+        height: 1024,
+        caption: "Once the beads are out, you know it's tea time.",
+        alt: "Ethan in mala beads pouring at a bamboo tray, cups set out along a painted runner",
+      },
+      {
+        src: "/images/tales/05-table-from-above.jpg",
+        width: 768,
+        height: 1024,
+        caption:
+          "A wonderful session with the owner @Millay in Mission Dolores",
+        alt: "A tea table from above: a bamboo tray, four cups on wooden saucers and a dragon at the end of the runner",
+      },
+      {
+        src: "/images/tales/06-pouring-and-laughing.jpg",
+        width: 768,
+        height: 1024,
+        caption: "Allow me to demonstrate the special technique.",
+        alt: "Ethan laughing as he pours hot water into a glass pitcher, a second flask in his other hand",
+      },
+      {
+        src: "/images/tales/07-cups-around-the-dragon.jpg",
+        width: 1200,
+        height: 1600,
+        caption: "Tea service at a private gathering in Atherton.",
+        alt: "Three white cups on wooden saucers before a dragon figure, persimmons, an apple and a gaiwan on a dark round table",
+      },
+      {
+        src: "/images/tales/08-tea-on-a-park-bench.jpg",
+        width: 1024,
+        height: 768,
+        caption: "Nature Tea Time with Pwo Pwo :)",
+        alt: "A guest in a red jacket on a park bench beside a small tea setup and two flasks",
+      },
+      {
+        src: "/images/tales/09-tray-fruit-and-leaves.jpg",
+        width: 1024,
+        height: 768,
+        caption: "Whole leaf tea vs. trapped tea dust (which do you prefer?)",
+        alt: "A bamboo tray from above with a glass teapot, two cups and a pile of whole tea leaves, beside a dish of fine tea dust, opened tea bags and fruit",
+      },
+      {
+        src: "/images/tales/10-tea-and-lunch.jpg",
+        width: 1024,
+        height: 768,
+        caption: "Nourishment for the mind, body, and spirit!",
+        alt: "A round table with teapots, cups and a tray between two plates of lunch",
+      },
     ],
   },
 
@@ -522,29 +622,18 @@ export const HOME: HomeContent = {
   about: {
     eyebrow: "About",
     title: "About Ethan",
-    // Ethan's revision (Dec 2026), tied to what his clients want: focus,
-    // recovery that lasts, real lineage, and a gathering worth hosting.
+    // Story first, then credentials (Ethan's pick, 2026-12-18). Experience
+    // language only: no health or cognitive claims.
     paragraphs: [
-      "I'm Ethan Holtzman, a 5th-generation Yang 37 Tai Chi and 4th-generation Whooping White Crane practitioner. I trained in Taipei under my teacher, Sifu Chen, apprenticed in gongfu tea in Taiwan and Los Angeles, and studied East Asian Studies at Occidental College.",
-      "I didn't come to this as a hobby. For a long time my body and my emotions felt out of sync, making both peace and focus hard to find. Tai Chi was the first practice that helped me reconnect, and martial arts led me to the art of tea. When I brought the two together, I found contentment, community, improved focus and cognition, and a practice I can come back to anywhere.",
-      "Now I get to offer just that to others: a calm sense of presence they haven't felt in years, and a clear head that is more resilient to daily distractions.",
-      "For hosts, leaders and their teams, a session is a structured, screen-free reset with no awkward small talk, rooted in an authentic lineage your guests will remember. And where a spa day wears off by Monday, everyone leaves with a lifelong toolkit for stress, balance and focus.",
+      "For a long time my body and my emotions felt out of sync, and peace was hard to find. Tai Chi was the first practice that helped me reconnect. I trained in Taipei under my teacher, Sifu Chen, and martial arts led me to tea.",
+      "I'm Ethan Holtzman, a 5th-generation Yang 37 Tai Chi and 4th-generation Whooping White Crane practitioner. I apprenticed in gongfu tea in Taiwan and Los Angeles, and studied East Asian Studies at Occidental College.",
+      "When I brought Tai Chi and tea together, I found contentment, community, and a practice I can come back to anywhere. Now I get to share that with other people.",
+      "For hosts and teams, a session is time away from screens, with no awkward small talk, rooted in a lineage your guests will remember.",
       "That is why I do this. That is the power of Tai Chi and tea.",
     ],
     image: {
       src: "/images/tea/ethan-serving-tea.jpg",
       alt: "Ethan smiling behind a tea table at home, pouring from a dragon-painted clay teapot and gesturing to a spread of cups, pitchers and teapots",
-    },
-  },
-
-  // Public Tai Chi class schedule, drawn from the calendar feed.
-  classesCalendar: {
-    eyebrow: "Practice with me",
-    title: "Upcoming Tai Chi Sessions",
-    body: "Regular sessions, open to join. Dates, times, and locations below.",
-    joinCta: {
-      label: "Ask to join a class",
-      href: "https://sites.google.com/view/armbridge-tai-chi/",
     },
   },
 
@@ -562,7 +651,9 @@ export const HOME: HomeContent = {
     eyebrow: "Newsletter",
     title: "Join the Tea List",
     body: "Upcoming ceremonies, Tai Chi sessions, and the occasional limited release, straight to your inbox. Only the good stuff.",
+    nameLabel: "Name",
     emailLabel: "Email",
+    gatheringsLabel: "Tell me about upcoming gatherings",
     buttonLabel: "Join the list",
     successMessage: "You're on the list. Watch your inbox.",
     errorMessage: "Something went wrong. Please try again in a moment.",

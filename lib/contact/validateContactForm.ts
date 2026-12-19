@@ -5,6 +5,7 @@ export interface ContactValues {
   phone: string;
   /** Optional: one of EVENT_TYPES. */
   eventType: string;
+  /** Optional. */
   location: string;
   /** Optional: a whole number. */
   guests: string;
@@ -12,16 +13,22 @@ export interface ContactValues {
   date: string;
   /** Optional. */
   message: string;
+  /** Optional: one of HEARD_FROM. */
+  heard: string;
 }
 
 /** Lined up with the booking tracks on the page (spec 039 R18). */
 export const EVENT_TYPES = [
-  "Private Residence",
-  "Executive Retreat",
-  "Bespoke Event / Wedding",
+  "Private session",
+  "Team / corporate",
+  "Wedding or event",
   "Virtual",
   "Other",
 ] as const;
+export type EventType = (typeof EVENT_TYPES)[number];
+
+/** "How did you hear about me?" */
+export const HEARD_FROM = ["Referral", "Instagram", "Email from Ethan", "Search", "Other"] as const;
 
 export type ContactField = keyof ContactValues;
 export type ContactErrors = Partial<Record<ContactField, string>>;
@@ -36,7 +43,7 @@ function digitCount(value: string): number {
 }
 
 /**
- * Pure validation for the contact form. Required: name, email, event location.
+ * Pure validation for the contact form. Required: name and email.
  * Phone, guest count and date are optional but must make sense when given.
  * Returns field -> message; an empty map means the values are valid.
  */
@@ -56,10 +63,6 @@ export function validateContactForm(values: ContactValues): ContactErrors {
   const digits = digitCount(values.phone);
   if (values.phone.trim() && (digits < MIN_DIGITS || digits > MAX_DIGITS)) {
     errors.phone = "Please enter a valid phone number, or leave it empty.";
-  }
-
-  if (!values.location.trim()) {
-    errors.location = "Please tell us where the event is.";
   }
 
   const guests = values.guests.trim();

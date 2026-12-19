@@ -6,20 +6,21 @@ const valid: ContactValues = {
   email: "jane@example.com",
   phone: "",
   eventType: "",
-  location: "Presidio, San Francisco",
+  heard: "",
+  location: "",
   guests: "",
   date: "",
   message: "",
 };
 
 describe("validateContactForm", () => {
-  it("needs only name, email and location", () => {
+  it("needs only name and email", () => {
     expect(hasErrors(validateContactForm(valid))).toBe(false);
   });
 
   it("flags the missing required fields, and only those", () => {
-    const errors = validateContactForm({ ...valid, name: " ", email: "", location: "" });
-    expect(Object.keys(errors).sort()).toEqual(["email", "location", "name"]);
+    const errors = validateContactForm({ ...valid, name: " ", email: "" });
+    expect(Object.keys(errors).sort()).toEqual(["email", "name"]);
   });
 
   it("flags an invalid email", () => {

@@ -3,6 +3,7 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import PhoneInput from "react-phone-number-input";
 import flags from "react-phone-number-input/flags";
+import en from "react-phone-number-input/locale/en.json";
 import "react-phone-number-input/style.css";
 import { SITE } from "@/content/site";
 import { HOME } from "@/content/home";
@@ -12,6 +13,7 @@ import { CalLink } from "./CalLink";
 import { PRESET_EVENT } from "./PresetEventLink";
 import {
   EVENT_TYPES,
+  HEARD_FROM,
   validateContactForm,
   hasErrors,
   type ContactValues,
@@ -27,6 +29,7 @@ const EMPTY: ContactValues = {
   guests: "",
   date: "",
   message: "",
+  heard: "",
 };
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -37,6 +40,11 @@ const FORMSUBMIT_URL = `https://formsubmit.co/ajax/${SITE.contact.email}`;
 
 const fieldClasses =
   "w-full rounded-xl border border-stone/25 bg-stage px-4 py-3 font-sans text-base text-cream outline-none transition-colors placeholder:text-stone/80 focus:border-cream/60 focus-visible:ring-2 focus-visible:ring-jade/70";
+
+const selectClasses = `${fieldClasses} appearance-none [&_option]:text-ink bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%208'%3E%3Cpath%20d='M1%201l5%205%205-5'%20fill='none'%20stroke='%23a39b8e'%20stroke-width='1.5'/%3E%3C/svg%3E")] bg-[length:12px_8px] bg-[right_1rem_center] bg-no-repeat pr-10`;
+
+// The package still carries the country's old name.
+const countryLabels = { ...en, SZ: "Eswatini" };
 
 function Field({
   id,
@@ -56,7 +64,10 @@ function Field({
       <label htmlFor={id} className="font-sans text-sm text-cream">
         {label}
         {optional ? (
-          <span className="ml-1.5 text-xs text-stone">(optional)</span>
+          <>
+            {" "}
+            <span className="ml-0.5 text-xs text-stone">(optional)</span>
+          </>
         ) : null}
       </label>
       {children}
@@ -70,8 +81,8 @@ function Field({
 }
 
 /**
- * Contact form (brief 2026-10-20): name, email and event location required;
- * phone, event type, guest count, date and message optional. Sends the lead to the owner's inbox via
+ * Contact form (brief 2026-10-20): name and email required;
+ * phone, event type, location, guest count, date, message and source optional. Sends the lead to the owner's inbox via
  * FormSubmit (account-free, from the browser). A hidden honeypot (`_honey`)
  * blocks bots. "Text Ethan" (SMS) is always offered too.
  */
@@ -87,7 +98,7 @@ export function ContactForm() {
     setValues((prev) => ({ ...prev, [field]: value }));
   }
 
-  // "Plan your event" (and any other PresetEventLink) presets the event type.
+  // "Or send me the details" (and any other PresetEventLink) presets the event type.
   useEffect(() => {
     const onPreset = (event: Event) => {
       const type = (event as CustomEvent<string>).detail;
@@ -118,10 +129,11 @@ export function ContactForm() {
           Email: values.email.trim(),
           Phone: values.phone.trim() || "(not given)",
           "Event type": values.eventType || "(not given)",
-          "Event location": values.location.trim(),
+          "Event location": values.location.trim() || "(not given)",
           "Guest count": values.guests.trim() || "(not given)",
           "Event date": values.date || "(not given)",
           Message: values.message.trim() || "(none)",
+          "Heard about me": values.heard || "(not given)",
           _replyto: values.email.trim(),
           _subject: `New enquiry from ${values.name.trim()} (The Red Flying Dragon)`,
           _template: "table",
@@ -192,6 +204,7 @@ export function ContactForm() {
             international
             countryCallingCodeEditable={false}
             flags={flags}
+            labels={countryLabels}
             defaultCountry="US"
             value={values.phone || undefined}
             onChange={(value) => update("phone", value ?? "")}
@@ -210,12 +223,14 @@ export function ContactForm() {
           <select
             id="eventType"
             name="eventType"
-            className={`${fieldClasses} appearance-none [&_option]:text-ink bg-[url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2012%208'%3E%3Cpath%20d='M1%201l5%205%205-5'%20fill='none'%20stroke='%23a39b8e'%20stroke-width='1.5'/%3E%3C/svg%3E")] bg-[length:12px_8px] bg-[right_1rem_center] bg-no-repeat pr-10`}
+            className={selectClasses}
             value={values.eventType}
             onChange={(event) => update("eventType", event.target.value)}
           >
             <option value="">Choose one</option>
-            {EVENT_TYPES.map((type) => (
+            {EVENT_TYPES.filter(
+              (type) => type !== "Virtual" || HOME.book.virtual.enabled,
+            ).map((type) => (
               <option key={type} value={type}>
                 {type}
               </option>
@@ -223,19 +238,16 @@ export function ContactForm() {
           </select>
         </Field>
 
-        <Field id="location" label="Event location" error={errors.location}>
+        <Field id="location" label="Event location" optional>
           <input
             id="location"
             name="location"
             type="text"
-            required
             autoComplete="off"
             placeholder="Venue name, or city and neighborhood"
             className={fieldClasses}
             value={values.location}
             onChange={(event) => update("location", event.target.value)}
-            aria-invalid={Boolean(errors.location)}
-            aria-describedby={errors.location ? "location-error" : undefined}
           />
         </Field>
 
@@ -280,6 +292,23 @@ export function ContactForm() {
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "message-error" : undefined}
           />
+        </Field>
+
+        <Field id="heard" label="How did you hear about me?" optional>
+          <select
+            id="heard"
+            name="heard"
+            className={selectClasses}
+            value={values.heard}
+            onChange={(event) => update("heard", event.target.value)}
+          >
+            <option value="">Choose one</option>
+            {HEARD_FROM.map((source) => (
+              <option key={source} value={source}>
+                {source}
+              </option>
+            ))}
+          </select>
         </Field>
 
         {/* Honeypot: off-screen, hidden from assistive tech and tab order. */}

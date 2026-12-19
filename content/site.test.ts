@@ -16,7 +16,7 @@ describe("SITE content", () => {
     expect(SITE.nav.map((item) => item.href)).toEqual([
       "#book",
       "#lineage",
-      "#testimonials",
+      "#reviews",
       "#tales",
       "#silk-and-jade",
       "#about",

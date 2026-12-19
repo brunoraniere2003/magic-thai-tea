@@ -28,7 +28,6 @@ const AUTHORED = JSON.stringify([
   book.privateResidences.tastings.map((tasting) => tasting.pick ?? ""),
   book.executive.name,
   book.executive.meta,
-  book.executive.after,
   book.executive.writeLink,
   book.bespoke.name,
   book.bespoke.meta,
@@ -41,7 +40,6 @@ const AUTHORED = JSON.stringify([
   HOME.tasteFirst.title,
   HOME.tasteFirst.links,
   HOME.starterKits,
-  HOME.classesCalendar,
   HOME.contact,
   HOME.teaList,
 ]);
@@ -50,7 +48,7 @@ const CAL = /^https:\/\/cal\.com\/redflyingdragon\/[\w-]+/;
 
 describe("HOME content", () => {
   it("sends the hero to the booking section and teams to the 15-min call", () => {
-    expect(HOME.hero.cta).toEqual({ label: "Pick a time", href: "#book" });
+    expect(HOME.hero.cta).toEqual({ label: "Book a session", href: "#book" });
     expect(SITE.nav.map((item) => item.href)).toContain(HOME.hero.cta.href);
     expect(HOME.hero.teamLink.href).toBe(SITE.cal.introCall);
   });
@@ -72,13 +70,34 @@ describe("HOME content", () => {
     expect(book.virtual.body).toContain("$210");
   });
 
-  it("sends bespoke events to the contact form with their event type preset", () => {
-    expect(book.bespoke.cta.href).toBe("#contact");
-    expect(book.bespoke.eventType).toBe("Bespoke Event / Wedding");
+  it("sends bespoke events to the 15-min call, with a starting price", () => {
+    expect(book.bespoke.cta.href).toBe(SITE.cal.introCall);
+    expect(book.bespoke.price).toContain("$1,500");
   });
 
-  it("keeps the five policy lines", () => {
-    expect(bookingPolicy.items).toHaveLength(5);
+  it("states the 48-hour policy, and the old 72-hour refund nowhere", () => {
+    expect(bookingPolicy.groups.map((group) => group.items.length)).toEqual([
+      5, 5, 2,
+    ]);
+    expect(book.privateResidences.reassurance).toContain("48 hours");
+    expect(JSON.stringify(HOME)).not.toContain("72");
+    // The only full refund is when Ethan is the one who cancels.
+    const refunds = bookingPolicy.groups
+      .flatMap((group) => group.items)
+      .filter((item) => /full refund/i.test(item));
+    expect(refunds).toHaveLength(2);
+    for (const item of refunds) expect(item).toMatch(/^If I have to cancel/);
+  });
+
+  it("keeps virtual sessions out of the policy while they are hidden", () => {
+    expect(book.virtual.enabled).toBe(false);
+    expect(JSON.stringify(bookingPolicy)).not.toMatch(/virtual/i);
+  });
+
+  it("makes no health or cognitive claims", () => {
+    expect(JSON.stringify(HOME)).not.toMatch(
+      /cognit|sharper|brain|resilien|stress|\bfocus\b/i,
+    );
   });
 
   it("keeps our own copy free of em dashes and negatives", () => {
@@ -108,12 +127,11 @@ describe("HOME content", () => {
     expect(isReady({ ...kit, price: "$1", stripeUrl: "https://buy.stripe.com/x" })).toBe(true);
   });
 
-  it("quotes only real reviews beside the ways to book, and marks one pick", () => {
-    const names = HOME.testimonials.map((review) => review.name);
-    expect(names).toContain(book.privateResidences.review);
-    expect(names).toContain(book.executive.review);
-    expect(book.privateResidences.tastings.filter((tasting) => tasting.pick)).toHaveLength(1);
-    expect(book.executive.writeLink.eventType).toBe("Executive Retreat");
+  it("marks one pick and presets the team event type", () => {
+    expect(
+      book.privateResidences.tastings.filter((tasting) => tasting.pick),
+    ).toHaveLength(1);
+    expect(book.executive.writeLink.eventType).toBe("Team / corporate");
   });
 
   it("credits every testimonial", () => {
@@ -137,10 +155,5 @@ describe("HOME content", () => {
     expect(HOME.teaList.title).toBe("Join the Tea List");
     expect(HOME.teaList.buttonLabel).toBeTruthy();
     expect(HOME.teaList.emailLabel).toBeTruthy();
-  });
-
-  it("names the class calendar", () => {
-    expect(HOME.classesCalendar.title).toBeTruthy();
-    expect(HOME.classesCalendar.joinCta.href).toMatch(/^https:\/\//);
   });
 });

@@ -15,7 +15,9 @@ export function Testimonials() {
   const { testimonials, testimonialsHeading } = HOME;
 
   return (
-    <section id="testimonials" className="scroll-mt-24 py-20 sm:py-28">
+    <section id="reviews" className="relative scroll-mt-24 py-20 sm:py-28">
+      {/* The old link, #testimonials, still lands here. */}
+      <span id="testimonials" aria-hidden className="absolute top-0 scroll-mt-24" />
       <div className="mx-auto flex max-w-6xl items-end justify-between gap-6 px-6">
         <SectionHeading eyebrow={testimonialsHeading.eyebrow} title={testimonialsHeading.title} />
         <div className="hidden shrink-0 gap-3 sm:flex">

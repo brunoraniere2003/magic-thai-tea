@@ -11,7 +11,7 @@ const h = vi.hoisted(() => {
     }),
     ticker: { add: vi.fn(), remove: vi.fn(), lagSmoothing: vi.fn() },
     registerPlugin: vi.fn(),
-    ScrollTrigger: { update: vi.fn(), refresh: vi.fn(), getAll: vi.fn(() => []) },
+    ScrollTrigger: { update: vi.fn(), refresh: vi.fn(), getAll: vi.fn(() => []), config: vi.fn() },
   };
 });
 
@@ -54,6 +54,8 @@ describe("MotionProvider", () => {
       </MotionProvider>,
     );
     expect(h.LenisMock).not.toHaveBeenCalled();
+    // Or a late page load sends the visitor back to the top.
+    expect(h.ScrollTrigger.config).toHaveBeenCalledWith({ autoRefreshEvents: "none" });
   });
 
   it("does NOT start Lenis on a low-tier device", () => {

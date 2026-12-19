@@ -10,7 +10,7 @@ export const GONGFU = {
   path: "/gongfu-tea-san-francisco",
   seoTitle: "Gongfu Tea Ceremony in San Francisco | The Red Flying Dragon",
   seoDescription:
-    "A guided Taiwanese gongfu tea ceremony in San Francisco and the Bay Area with Ethan Holtzman. Private tastings for 1-5 guests, executive retreats for 6 or more, and virtual sessions.",
+    "A guided Taiwanese gongfu tea ceremony in San Francisco and the Bay Area with Ethan Holtzman. Private tastings for 1-5 guests and executive retreats for 6 or more.",
   eyebrow: "San Francisco & the Bay Area",
   title: "A guided gongfu tea ceremony in San Francisco.",
   intro:

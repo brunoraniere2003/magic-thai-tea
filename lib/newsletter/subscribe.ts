@@ -14,6 +14,10 @@ import { validateSignup, hasSignupErrors } from "./validateSignup";
 
 export interface SignupInput {
   email: string;
+  /** Optional. */
+  name?: string;
+  /** "Tell me about upcoming gatherings". */
+  gatherings?: boolean;
   /** Hidden field. Anything here means a bot filled the form. */
   honeypot?: string;
 }
@@ -31,11 +35,16 @@ export type SubscribeResult =
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
-/** The body Netlify expects; `company` is the shared honeypot field. */
+/**
+ * The body Netlify expects; `company` is the shared honeypot field. Every key
+ * here must also be a field of the form in tea-temple-site/index.html.
+ */
 export function signupBody(input: SignupInput, formName: string): string {
   return new URLSearchParams({
     "form-name": formName,
     email: input.email.trim(),
+    name: input.name?.trim() ?? "",
+    gatherings: input.gatherings ? "yes" : "no",
     company: input.honeypot ?? "",
   }).toString();
 }

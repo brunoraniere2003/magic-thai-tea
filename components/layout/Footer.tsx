@@ -129,18 +129,25 @@ export function Footer() {
       </div>
 
       {/* The booking policy, on every page: lined up with the columns above,
-          refunds on the first row, the practical notes on the second. */}
+          one column each for sessions, events and travel. */}
       <div id="booking-policy" className="border-t border-stone/10">
         <div className="mx-auto grid max-w-7xl gap-5 px-6 py-10 lg:grid-cols-[1.4fr_1fr_1fr_1fr] lg:gap-12">
           <h2 className="label text-gold">{HOME.bookingPolicy.title}</h2>
-          <ul className="grid gap-x-12 gap-y-3 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
-            {HOME.bookingPolicy.items.map((item) => (
-              <li key={item} className="flex gap-3 font-sans text-sm leading-relaxed text-stone">
-                <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-gold/70" />
-                {item}
-              </li>
+          <div className="grid gap-x-12 gap-y-8 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-3">
+            {HOME.bookingPolicy.groups.map((group) => (
+              <div key={group.title}>
+                <h3 className="label">{group.title}</h3>
+                <ul className="mt-3 flex flex-col gap-3">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex gap-3 font-sans text-sm leading-relaxed text-stone">
+                      <span aria-hidden className="mt-[0.6em] size-1 shrink-0 rounded-full bg-gold/70" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </div>
 

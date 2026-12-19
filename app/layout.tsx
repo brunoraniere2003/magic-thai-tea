@@ -46,13 +46,13 @@ export const metadata: Metadata = {
     title: SITE.seo.title,
     description: SITE.seo.description,
     // New filename when the image changes: phones cache previews by URL.
-    images: [{ url: "/og-v2.png", width: 1200, height: 630, alt: SITE.name }],
+    images: [{ url: "/og-v3.jpg", width: 1200, height: 630, alt: SITE.name }],
   },
   twitter: {
     card: "summary_large_image",
     title: SITE.seo.title,
     description: SITE.seo.description,
-    images: ["/og-v2.png"],
+    images: ["/og-v3.jpg"],
   },
 };
 

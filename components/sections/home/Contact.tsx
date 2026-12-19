@@ -3,9 +3,9 @@ import { SectionHeading, ContactForm } from "@/components/shared";
 import { HOME } from "@/content/home";
 
 /**
- * Contact: the form, a 15-min call and "Text Ethan". Bespoke events land here
- * with their event type preset ("Plan your event", spec 039 R11); the booking
- * policy now sits in "How it works", next to the prices.
+ * Contact: the form, a 15-min call and "Text Ethan". Teams who would rather
+ * write land here with their event type preset; the booking policy is in the
+ * footer.
  */
 export function Contact() {
   return (

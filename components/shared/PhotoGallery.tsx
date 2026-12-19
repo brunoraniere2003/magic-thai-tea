@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { flushSync } from "react-dom";
 import { useRef, useState, type KeyboardEvent, type MouseEvent, type ReactNode } from "react";
 import { Reveal } from "@/components/motion";
 import type { TalePhoto } from "@/content/home";
@@ -26,13 +27,20 @@ export function PhotoGallery({ photos, label, header }: PhotoGalleryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const viewerRef = useRef<HTMLUListElement>(null);
   const [current, setCurrent] = useState(0);
+  // The large copies exist only once someone opens the viewer, so the page
+  // carries each photo once.
+  const [opened, setOpened] = useState(false);
   const reducedMotion = useReducedMotion();
 
   const open = (index: number) => {
     const dialog = dialogRef.current;
     const viewer = viewerRef.current;
     if (!dialog || !viewer) return;
-    setCurrent(index);
+    // Rendered before the dialog shows, so the track can scroll to the photo.
+    flushSync(() => {
+      setOpened(true);
+      setCurrent(index);
+    });
     dialog.showModal();
     viewer.scrollTo({ left: index * viewer.clientWidth, behavior: "instant" });
   };
@@ -135,7 +143,7 @@ export function PhotoGallery({ photos, label, header }: PhotoGalleryProps) {
         </button>
 
         <ul ref={viewerRef} onScroll={onViewerScroll} className="reviews-rail flex h-full snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
-          {photos.map((photo, index) => (
+          {opened && photos.map((photo, index) => (
             <li key={photo.src} className="flex h-full w-full shrink-0 snap-center snap-always items-center justify-center px-4 pb-24 pt-20 sm:px-20">
               <figure className="flex max-h-full flex-col items-center">
                 <Image

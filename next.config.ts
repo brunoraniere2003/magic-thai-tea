@@ -18,6 +18,9 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
   // No "X-Powered-By: Next.js": nothing to gain from advertising it.
   poweredByHeader: false,
+  async redirects() {
+    return [{ source: "/book", destination: "/#book", permanent: true }];
+  },
   async headers() {
     return [{ source: "/:path*", headers: SECURITY_HEADERS }];
   },

@@ -16,7 +16,7 @@ describe("subscribe (one Tea List, on The Tea Temple)", () => {
     expect(url).toBe("https://entertheteatemple.com/tea-list");
     expect(init.mode).toBe("no-cors");
     expect(new URLSearchParams(init.body)).toEqual(
-      new URLSearchParams({ "form-name": "tea-list", email: "jane@example.com", company: "" }),
+      new URLSearchParams({ "form-name": "tea-list", email: "jane@example.com", name: "", gatherings: "no", company: "" }),
     );
   });
 
@@ -47,6 +47,8 @@ describe("subscribe (one Tea List, on The Tea Temple)", () => {
     expect([...new URLSearchParams(signupBody({ email: "a@b.co" }, "tea-list")).keys()]).toEqual([
       "form-name",
       "email",
+      "name",
+      "gatherings",
       "company",
     ]);
   });
