@@ -108,8 +108,8 @@ export function Footer() {
           <h2 className="label mb-2">Say hello</h2>
           <ul>
             <li>
-              <a href={`mailto:${SITE.contact.email}`} className={`${linkClasses} [overflow-wrap:anywhere]`}>
-                {SITE.contact.email}
+              <a href={`mailto:${SITE.contact.email}`} className={linkClasses}>
+                Email Ethan
               </a>
             </li>
             {smsHref ? (

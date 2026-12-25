@@ -449,6 +449,12 @@ export const HOME: HomeContent = {
       name: "Mary",
       tag: "",
     },
+    {
+      quote:
+        "Thank you Ethan for the most unforgettable birthday experience. I surprised my partner, who loves tea, and both of us left so at peace and grounded, almost reluctant to return to the hustle of reality! Three unique teas, two hours, and countless laughs and stories later, we felt so much more appreciative of the layers, scents and flavors. Can't rave enough.",
+      name: "Steph Lee",
+      tag: "",
+    },
   ],
 
   // Photos of past sessions, in /public/images/tales/. Add one by copying a
