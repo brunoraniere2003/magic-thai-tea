@@ -406,6 +406,7 @@ export const HOME: HomeContent = {
     title: "In their words",
   },
 
+  // Strongest first: the slider opens on the top three.
   // Add a new one by copying a block. Tags: "Private Residence", "Executive",
   // "Event or Wedding", "Virtual", "Travel", or "" to leave it untagged.
   testimonials: [
@@ -418,17 +419,16 @@ export const HOME: HomeContent = {
     },
     {
       quote:
+        "Thank you Ethan for the most unforgettable birthday experience. I surprised my partner, who loves tea, and both of us left so at peace and grounded, almost reluctant to return to the hustle of reality! Three unique teas, two hours, and countless laughs and stories later, we felt so much more appreciative of the layers, scents and flavors. Can't rave enough.",
+      name: "Steph Lee",
+      tag: "",
+    },
+    {
+      quote:
         "Ethan creates a warm, intimate atmosphere from the first moment. His knowledge of tea runs deep, and he shares it with genuine passion and humor. Two hours passed like twenty minutes.",
       name: "Lucy Shen",
       role: "Brand Marketing Manager",
       tag: "Executive",
-    },
-    {
-      quote:
-        "Ethan is charismatic and creates such a warm, inviting space to connect and drink delicious tea. It is an experience unlike anything else.",
-      name: "Sydney Devlin",
-      role: "Social Media Manager",
-      tag: "",
     },
     {
       quote:
@@ -439,20 +439,21 @@ export const HOME: HomeContent = {
     },
     {
       quote:
-        "What made Ethan's tea ceremony so extraordinary was his warmth and engaging personality. Every cup became a truly memorable experience, filled with laughter, thoughtful conversation, and quiet appreciation.",
-      name: "Dana",
-      tag: "",
-    },
-    {
-      quote:
         "Ethan gives a meticulous and mesmerizing tea ceremony. I learned so much about tea and how preparation affects the taste. He is funny, engaging, and happy to answer every question.",
       name: "Mary",
       tag: "",
     },
     {
       quote:
-        "Thank you Ethan for the most unforgettable birthday experience. I surprised my partner, who loves tea, and both of us left so at peace and grounded, almost reluctant to return to the hustle of reality! Three unique teas, two hours, and countless laughs and stories later, we felt so much more appreciative of the layers, scents and flavors. Can't rave enough.",
-      name: "Steph Lee",
+        "What made Ethan's tea ceremony so extraordinary was his warmth and engaging personality. Every cup became a truly memorable experience, filled with laughter, thoughtful conversation, and quiet appreciation.",
+      name: "Dana",
+      tag: "",
+    },
+    {
+      quote:
+        "Ethan is charismatic and creates such a warm, inviting space to connect and drink delicious tea. It is an experience unlike anything else.",
+      name: "Sydney Devlin",
+      role: "Social Media Manager",
       tag: "",
     },
   ],
