@@ -16,6 +16,12 @@ export interface SiteContact {
   email: string;
   /** Click-to-text number in E.164 format. */
   sms: string;
+  /**
+   * The WhatsApp assistant's number, digits only with country code, e.g.
+   * "14155550123". Empty = every WhatsApp link is hidden. Fill it in only once
+   * the assistant answers (docs/whatsapp-bot.md).
+   */
+  whatsapp: string;
 }
 
 export interface SiteSeo {
@@ -138,6 +144,7 @@ export const SITE: Site = {
   contact: {
     email: "flyingdragontea@gmail.com",
     sms: "+14156991715",
+    whatsapp: "",
   },
   seo: {
     title: "The Red Flying Dragon · Private gongfu tea ceremony San Francisco",

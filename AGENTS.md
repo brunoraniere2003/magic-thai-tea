@@ -25,6 +25,7 @@ This repo is the live site **theredflyingdragon.com**. Ethan edits it with Claud
 | The gongfu tea page | `content/gongfu.ts` |
 | Easter eggs (dragon, secret word, gong, third steep, console teapot) and the family-and-friends page | `components/eggs/`, `app/inner-room/page.tsx` |
 | Button look (brass line, slow glow, sheen) | `.btn-lux` / `.link-lux` in `app/globals.css` |
+| The WhatsApp assistant: its rules (its facts come from `content/`) and how to turn it on | `lib/whatsapp/knowledge.ts`, `docs/whatsapp-bot.md` |
 | Photo captions | `content/captions.ts` |
 | Photos | `public/images/` (then point to them from `content/`) |
 

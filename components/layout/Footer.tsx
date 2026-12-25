@@ -119,6 +119,13 @@ export function Footer() {
                 </a>
               </li>
             ) : null}
+            {SITE.contact.whatsapp ? (
+              <li>
+                <a href={`https://wa.me/${SITE.contact.whatsapp}`} {...newTab} className={linkClasses}>
+                  Ask on WhatsApp<span className="sr-only"> (opens in a new tab)</span>
+                </a>
+              </li>
+            ) : null}
             <li>
               <CalLink href={SITE.cal.introCall} className={linkClasses}>
                 Book a 15-min call
@@ -174,6 +181,9 @@ export function Footer() {
             </p>
             <Link href={GONGFU.path} className="font-sans text-xs text-stone transition-colors duration-[400ms] hover:text-cream">
               Gongfu tea ceremony in San Francisco
+            </Link>
+            <Link href="/privacy" className="font-sans text-xs text-stone transition-colors duration-[400ms] hover:text-cream">
+              Privacy
             </Link>
             <FooterEggs />
           </div>

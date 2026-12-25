@@ -341,7 +341,7 @@ export function ContactForm() {
           : null}
       </p>
 
-      {/* The two ways around the form: a call or a text. */}
+      {/* The ways around the form: a call, a text or the WhatsApp assistant. */}
       <div className="flex flex-col items-center justify-center gap-8 sm:flex-row sm:gap-12">
         <div className="flex flex-col items-center gap-2">
           <span className="font-sans text-xs uppercase tracking-[0.3em] text-stone/80">
@@ -358,6 +358,22 @@ export function ContactForm() {
             </span>
             <a href={smsHref} className={buttonClasses("secondary")}>
               Text Ethan
+            </a>
+          </div>
+        ) : null}
+        {SITE.contact.whatsapp ? (
+          <div className="flex flex-col items-center gap-2">
+            <span className="font-sans text-xs uppercase tracking-[0.3em] text-stone/80">
+              Quick question?
+            </span>
+            <a
+              href={`https://wa.me/${SITE.contact.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={buttonClasses("secondary")}
+            >
+              Ask on WhatsApp
+              <span className="sr-only"> (automated assistant, opens in a new tab)</span>
             </a>
           </div>
         ) : null}
