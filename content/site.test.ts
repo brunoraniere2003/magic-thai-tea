@@ -1,4 +1,5 @@
 import { describe, it, expect } from "vitest";
+import { HOME } from "@/content/home";
 import { SITE } from "@/content/site";
 
 describe("SITE content", () => {
@@ -44,6 +45,11 @@ describe("SITE content", () => {
 
   it("posts the Tea List to the one Netlify form", () => {
     expect(SITE.newsletter.formName).toBe("tea-list");
+  });
+
+  it("never promises 10% off before MailerLite can send it", () => {
+    expect(SITE.newsletter.mailerlite).toMatch(/^(https:\/\/assets\.mailerlite\.com\/jsonp\/\d+\/forms\/\d+\/subscribe)?$/);
+    if (HOME.teaPopup.enabled) expect(SITE.newsletter.mailerlite).not.toBe("");
   });
 
   it("links every platform over https", () => {

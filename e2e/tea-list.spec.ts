@@ -1,18 +1,13 @@
 import { test, expect } from "@playwright/test";
 import { HOME } from "../content/home";
-import { SITE } from "../content/site";
+import { stubSignup } from "./stubSignup";
 
 // The tea list is the second conversion path (spec 033 / R7) → money-flow E2E.
 test("tea list accepts a signup and confirms it", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
 
-  // Stub The Tea Temple's list so the test is hermetic (no real signup), and
-  // check what would have been sent.
-  let sent = "";
-  await page.route(SITE.newsletter.url, (route) => {
-    sent = route.request().postData() ?? "";
-    return route.fulfill({ status: 200, body: "" });
-  });
+  // No real signup leaves the browser; check what would have been sent.
+  const sent = await stubSignup(page);
 
   await page.goto("/");
   // Typing before React hydrates is lost; wait until the page is live.
@@ -25,10 +20,10 @@ test("tea list accepts a signup and confirms it", async ({ page }) => {
   await form.getByRole("button", { name: HOME.teaList.buttonLabel }).click();
 
   await expect(page.getByText(HOME.teaList.successMessage)).toBeVisible();
-  expect(new URLSearchParams(sent).get("form-name")).toBe("tea-list");
-  expect(new URLSearchParams(sent).get("email")).toBe("jane@example.com");
-  expect(new URLSearchParams(sent).get("name")).toBe("Jane");
-  expect(new URLSearchParams(sent).get("gatherings")).toBe("yes");
+  const body = decodeURIComponent(sent()[0]);
+  expect(body).toContain("jane@example.com");
+  expect(body).toContain("Jane");
+  expect(body).toContain("yes");
 });
 
 test("tea list refuses a malformed email and asks again", async ({ page }) => {

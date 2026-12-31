@@ -67,8 +67,11 @@ export interface Site {
    * One Tea List: signups go to the Netlify form "tea-list" on the old Tea
    * Temple site. Its /tea-list path is kept out of the domain's 301 redirect,
    * because Netlify drops the body of a redirected POST (ADR 0020).
+   *
+   * `mailerlite` is MailerLite's hosted form address (not a secret). Paste it in
+   * and signups go there instead, and the privacy page says so. Empty = Netlify.
    */
-  newsletter: { url: string; formName: string };
+  newsletter: { mailerlite: string; url: string; formName: string };
   social: {
     instagram: string;
     /** The Third Steep, on YouTube. */
@@ -120,6 +123,8 @@ export const SITE: Site = {
   },
   gathering: { perGuest: 125, minGuests: 6, hours: 2 },
   newsletter: {
+    // https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe
+    mailerlite: "",
     url: "https://entertheteatemple.com/tea-list",
     formName: "tea-list",
   },

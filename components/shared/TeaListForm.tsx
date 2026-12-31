@@ -4,6 +4,7 @@ import { useState, type FormEvent } from "react";
 import { HOME } from "@/content/home";
 import { SITE } from "@/content/site";
 import { buttonClasses } from "@/components/ui/Button";
+import { rememberJoined } from "@/lib/newsletter/popupMemory";
 import { subscribe } from "@/lib/newsletter/subscribe";
 import {
   validateSignup,
@@ -13,16 +14,29 @@ import {
 
 type Status = "idle" | "submitting" | "success" | "error";
 
+export interface TeaListFormProps {
+  /** Leave gatheringsLabel out and the tick box isn't shown. */
+  copy?: {
+    nameLabel: string;
+    emailLabel: string;
+    gatheringsLabel?: string;
+    buttonLabel: string;
+    successMessage: string;
+    errorMessage: string;
+  };
+  /** Prefix for the field ids, so two of these can share a page. */
+  idPrefix?: string;
+  onJoined?: () => void;
+}
 
 const fieldClasses =
   "w-full rounded-xl border border-stone/40 bg-stage/60 px-4 py-3 font-sans text-base text-cream outline-none transition-colors placeholder:text-stone/80 focus:border-cream/60 focus-visible:ring-2 focus-visible:ring-jade/70";
 
 /**
  * "Join the Tea List": email, an optional name and a gatherings tick, into the one list both sites share
- * (The Tea Temple's Netlify form, SITE.newsletter).
+ * (SITE.newsletter). The 10% popup is this same form with its own copy.
  */
-export function TeaListForm() {
-  const copy = HOME.teaList;
+export function TeaListForm({ copy = HOME.teaList, idPrefix = "tea-list", onJoined }: TeaListFormProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [gatherings, setGatherings] = useState(false);
@@ -37,12 +51,17 @@ export function TeaListForm() {
     if (hasSignupErrors(nextErrors)) return;
 
     setStatus("submitting");
-    const result = await subscribe({ email, name, gatherings, honeypot }, SITE.newsletter);
+    const result = await subscribe(
+      { email, name, gatherings: copy.gatheringsLabel ? gatherings : undefined, honeypot },
+      SITE.newsletter,
+    );
     if (result.ok) {
       setName("");
       setEmail("");
       setGatherings(false);
       setStatus("success");
+      rememberJoined();
+      onJoined?.();
       return;
     }
     setStatus("error");
@@ -56,12 +75,12 @@ export function TeaListForm() {
     >
       <div className="flex w-full flex-col gap-4">
         <div className="flex flex-col gap-2 text-left">
-          <label htmlFor="tea-list-name" className="font-sans text-sm text-cream">
+          <label htmlFor={`${idPrefix}-name`} className="font-sans text-sm text-cream">
             {copy.nameLabel} <span className="ml-0.5 text-xs text-stone">(optional)</span>
           </label>
           <input
-            id="tea-list-name"
-            name="tea-list-name"
+            id={`${idPrefix}-name`}
+            name={`${idPrefix}-name`}
             type="text"
             autoComplete="name"
             className={fieldClasses}
@@ -71,14 +90,14 @@ export function TeaListForm() {
         </div>
         <div className="flex flex-col gap-2 text-left">
           <label
-            htmlFor="tea-list-email"
+            htmlFor={`${idPrefix}-email`}
             className="font-sans text-sm text-cream"
           >
             {copy.emailLabel}
           </label>
           <input
-            id="tea-list-email"
-            name="tea-list-email"
+            id={`${idPrefix}-email`}
+            name={`${idPrefix}-email`}
             type="email"
             autoComplete="email"
             required
@@ -86,11 +105,11 @@ export function TeaListForm() {
             value={email}
             onChange={(event) => setEmail(event.target.value)}
             aria-invalid={Boolean(errors.email)}
-            aria-describedby={errors.email ? "tea-list-email-error" : undefined}
+            aria-describedby={errors.email ? `${idPrefix}-email-error` : undefined}
           />
           {errors.email ? (
             <span
-              id="tea-list-email-error"
+              id={`${idPrefix}-email-error`}
               role="alert"
               className="font-sans text-xs text-alert"
             >
@@ -98,16 +117,18 @@ export function TeaListForm() {
             </span>
           ) : null}
         </div>
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 self-start font-sans text-sm text-cream">
-          <input
-            type="checkbox"
-            name="tea-list-gatherings"
-            className="size-5 shrink-0 accent-gold outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-jade/70"
-            checked={gatherings}
-            onChange={(event) => setGatherings(event.target.checked)}
-          />
-          {copy.gatheringsLabel}
-        </label>
+        {copy.gatheringsLabel ? (
+          <label className="flex min-h-11 cursor-pointer items-center gap-3 self-start font-sans text-sm text-cream">
+            <input
+              type="checkbox"
+              name={`${idPrefix}-gatherings`}
+              className="size-5 shrink-0 accent-gold outline-none [color-scheme:dark] focus-visible:ring-2 focus-visible:ring-jade/70"
+              checked={gatherings}
+              onChange={(event) => setGatherings(event.target.checked)}
+            />
+            {copy.gatheringsLabel}
+          </label>
+        ) : null}
       </div>
 
       {/* Honeypot: off-screen, hidden from assistive tech and tab order. */}
@@ -115,10 +136,10 @@ export function TeaListForm() {
         aria-hidden
         className="absolute -left-[9999px] h-0 w-0 overflow-hidden"
       >
-        <label htmlFor="tea-list-company">Company</label>
+        <label htmlFor={`${idPrefix}-company`}>Company</label>
         <input
-          id="tea-list-company"
-          name="tea-list-company"
+          id={`${idPrefix}-company`}
+          name={`${idPrefix}-company`}
           type="text"
           tabIndex={-1}
           autoComplete="off"

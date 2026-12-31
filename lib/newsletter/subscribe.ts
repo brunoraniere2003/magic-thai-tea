@@ -1,29 +1,31 @@
 import { validateSignup, hasSignupErrors } from "./validateSignup";
 
 /**
- * "Join the Tea List": one list for both sites (brief 2026-10-29). Signups
- * here go to The Tea Temple's Netlify form ("tea-list" on entertheteatemple.com),
- * the same list its own footer form fills. See SITE.newsletter.
+ * The one Tea List signup, used by the form and the 10% popup.
  *
- * Netlify takes a plain urlencoded POST from any origin, but sends no CORS
- * headers, so the browser can't read the answer (mode "no-cors"): a request
- * that leaves is a signup sent; only a network failure is reported back.
- * Verified 2026-10-29: a signup sent this way from theredflyingdragon.com in a
- * normal browser lands in the list. (Headless test browsers are filtered out.)
+ * With SITE.newsletter.mailerlite set, it posts to MailerLite's hosted form.
+ * That address needs no key and answers other sites (CORS *), so "ok" means
+ * MailerLite accepted the signup.
+ *
+ * Until then it posts to The Tea Temple's Netlify form, which sends no CORS
+ * headers: the browser can't read the answer (mode "no-cors"), so there "ok"
+ * only means the request left. Netlify drops headless test browsers.
  */
 
 export interface SignupInput {
   email: string;
   /** Optional. */
   name?: string;
-  /** "Tell me about upcoming gatherings". */
+  /** "Tell me about upcoming gatherings". Undefined = the form didn't ask. */
   gatherings?: boolean;
   /** Hidden field. Anything here means a bot filled the form. */
   honeypot?: string;
 }
 
 export interface NewsletterConfig {
-  /** The Tea Temple's site root, where Netlify accepts the form. */
+  /** MailerLite's hosted form address. Empty = still on Netlify. */
+  mailerlite: string;
+  /** The Tea Temple path where Netlify accepts the form. */
   url: string;
   /** The Netlify form's name. */
   formName: string;
@@ -31,7 +33,7 @@ export interface NewsletterConfig {
 
 export type SubscribeResult =
   | { ok: true }
-  | { ok: false; reason: "invalid" | "network" };
+  | { ok: false; reason: "invalid" | "rejected" | "network" };
 
 type FetchLike = (input: string, init?: RequestInit) => Promise<Response>;
 
@@ -47,6 +49,22 @@ export function signupBody(input: SignupInput, formName: string): string {
     gatherings: input.gatherings ? "yes" : "no",
     company: input.honeypot ?? "",
   }).toString();
+}
+
+/**
+ * The body MailerLite's hosted form expects. The first word of the name goes in
+ * `name`, because the welcome email says "Hi {name}". What the visitor didn't
+ * give is left out, so a second signup never blanks what MailerLite has.
+ */
+export function mailerliteBody(input: SignupInput): string {
+  const [first = "", ...rest] = (input.name ?? "").trim().split(/\s+/);
+  const body = new URLSearchParams({ "fields[email]": input.email.trim() });
+  if (first) body.set("fields[name]", first);
+  if (rest.length) body.set("fields[last_name]", rest.join(" "));
+  if (input.gatherings !== undefined) body.set("fields[gatherings]", input.gatherings ? "yes" : "no");
+  body.set("ml-submit", "1");
+  body.set("anticsrf", "true");
+  return body.toString();
 }
 
 /**
@@ -66,14 +84,21 @@ export async function subscribe(
     return { ok: false, reason: "invalid" };
   }
 
+  const post = {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+  };
+
   try {
-    await fetchImpl(config.url, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: signupBody(input, config.formName),
-    });
-    return { ok: true };
+    if (!config.mailerlite) {
+      await fetchImpl(config.url, { ...post, mode: "no-cors", body: signupBody(input, config.formName) });
+      return { ok: true };
+    }
+    const response = await fetchImpl(config.mailerlite, { ...post, body: mailerliteBody(input) });
+    const answer: unknown = await response.json().catch(() => null);
+    const accepted =
+      response.ok && (answer as { success?: unknown } | null)?.success === true;
+    return accepted ? { ok: true } : { ok: false, reason: "rejected" };
   } catch {
     return { ok: false, reason: "network" };
   }

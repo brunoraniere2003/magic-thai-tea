@@ -22,6 +22,8 @@ This repo is the live site **theredflyingdragon.com**. Ethan edits it with Claud
 |---|---|
 | Home page text: hero, Why me, the three ways to book and their prices, How booking works + policy, reviews (with their experience tags), Taste it first, About, contact, Tea List, tea starter kits (hidden until `enabled: true`) | `content/home.ts` |
 | Site name, header links + phone menu, the "Pick a time" button, the Cal.com booking links (`SITE.cal`), the team-event price, the Silk & Jade lines, the disclaimer and 988 line, the Tea List destination, contact email/SMS, Instagram and The Third Steep links, SEO | `content/site.ts` |
+| The 10%-off popup: words and on/off (`HOME.teaPopup`). See it while it's off: add `?popup=preview` to any address | `content/home.ts` |
+| Where Tea List signups go: MailerLite once `SITE.newsletter.mailerlite` is filled in, Netlify until then | `content/site.ts` |
 | The gongfu tea page | `content/gongfu.ts` |
 | Easter eggs (dragon, secret word, gong, third steep, console teapot) and the family-and-friends page | `components/eggs/`, `app/inner-room/page.tsx` |
 | Button look (brass line, slow glow, sheen) | `.btn-lux` / `.link-lux` in `app/globals.css` |
@@ -39,4 +41,6 @@ Every "Pick a time" opens a paid Cal.com event (pick a time, then pay). The link
 - Put a secret key in the code. Payment happens on Cal.com (sessions) and, once the starter kits are on, on Stripe payment links.
 - Publish anything private from the calendar: client names, private sessions, addresses.
 - Link to entertheteatemple.com. It redirects here; everything it sold is on this site now.
+- Put the discounted booking links, the postal address or anyone's email address in this repo. It is public.
+- Turn the popup on before the MailerLite welcome email has passed its test (a unit test also blocks it while `mailerlite` is empty).
 - Start a second newsletter list. The Tea List form here posts to the Tea Temple's Netlify form `tea-list` at `/tea-list`, the one Temple path kept out of its redirect.

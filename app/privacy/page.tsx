@@ -20,7 +20,9 @@ const SECTIONS = [
   },
   {
     title: "The contact form and the Tea List",
-    text: "The contact form is delivered to our inbox by FormSubmit. Tea List signups are stored with Netlify. We use them to reply to you and to send the emails you asked for.",
+    text: SITE.newsletter.mailerlite
+      ? "The contact form is delivered to our inbox by FormSubmit, and we use it to reply to you. The Tea List runs on MailerLite, which stores your email, your name if you gave it, and whether you open or click our emails. Every email has an unsubscribe link at the bottom, and it works right away."
+      : "The contact form is delivered to our inbox by FormSubmit. Tea List signups are stored with Netlify. We use them to reply to you and to send the emails you asked for.",
   },
   {
     title: "Your choices",

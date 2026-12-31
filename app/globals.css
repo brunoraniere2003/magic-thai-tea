@@ -515,3 +515,54 @@ body {
 html:has(.tales-viewer[open]) {
   overflow: hidden;
 }
+
+/* ---- 10%-off popup (components/shared/TeaPopup.tsx) ----------------------- */
+/* Phones: a sheet from the bottom, with the page still in view above it.
+   Wider screens: a card in the middle. The page behind doesn't scroll. */
+.tea-popup {
+  width: 100%;
+  max-width: none;
+  max-height: 85dvh;
+  margin: auto 0 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-top: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+  border-radius: 1.25rem 1.25rem 0 0;
+  background: radial-gradient(120% 90% at 100% 0%, var(--color-crimson), transparent 60%) var(--color-ink);
+  color: var(--color-cream);
+  opacity: 0;
+  transform: translateY(2rem);
+  transition:
+    opacity 400ms var(--ease-lux),
+    transform 400ms var(--ease-lux),
+    overlay 400ms allow-discrete,
+    display 400ms allow-discrete;
+}
+.tea-popup[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  .tea-popup[open] {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+.tea-popup::backdrop {
+  background: rgb(10 7 5 / 0.45);
+}
+html:has(.tea-popup[open]) {
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .tea-popup {
+    width: 30rem;
+    margin: auto;
+    border: 1px solid color-mix(in srgb, var(--color-gold) 45%, transparent);
+    border-radius: 1.25rem;
+  }
+  .tea-popup::backdrop {
+    background: rgb(10 7 5 / 0.65);
+  }
+}

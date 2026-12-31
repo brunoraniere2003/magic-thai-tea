@@ -172,3 +172,12 @@ Conferido ao vivo com Playwright em 1440px e em iPhone 13, nos dois caminhos de 
 - **fix(039) — CLS do hero**: numa primeira visita o título do hero quebrava uma linha a mais até o Fraunces chegar (CLS 0,032 desktop, 0,035 tablet). Fallback próprio a 94,7% em `globals.css` (`adjustFontFallback: false`), `max-w` do h1 em `em` e 4 linhas reservadas abaixo de 414 px. Com as fontes atrasadas 1,5 s: CLS 0 em todos os tamanhos. LCP ao vivo 1204 ms desktop / 1200 ms mobile (linha de base 1332 / 1144).
 - **Tea Temple aposentada**: o `netlify.toml` dela manda tudo para cá (301), menos `/tea-list` (200), onde o Tea List continua chegando. Conferido: POST com o formulário `tea-list` dá 200, com um formulário inexistente dá 404.
 
+## 2026-12-30
+
+### Tea List launch, part 1: signup connection and popup (both waiting for MailerLite)
+
+- **Asked by Ethan**: move the Tea List to MailerLite, with a 10%-off popup.
+- **feat(tea-list)**: `subscribe` posts to MailerLite's hosted form when `SITE.newsletter.mailerlite` is set. No secret key: the address answers other sites, so the form says "you're on the list" only when MailerLite accepted. Empty = Netlify, as before. The privacy page follows the same setting.
+- **feat(popup)**: `components/shared/TeaPopup.tsx`, a native `<dialog>` around the same `TeaListForm`. Off (`HOME.teaPopup.enabled`). Closed = quiet for 30 days; joined, here or in the Tea List form = never again. Remembered in the visitor's browser only.
+- **Tests**: every browser test starts as someone who already joined, so the popup never covers a page; `e2e/tea-popup.spec.ts` starts fresh. Chrome only: Safari and Firefox weren't installed.
+- **To switch on**: fill in `mailerlite`, change the date on the privacy page, test a real signup, then set `enabled: true`.

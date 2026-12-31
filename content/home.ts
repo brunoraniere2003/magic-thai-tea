@@ -194,6 +194,26 @@ export interface TeaListContent {
   errorMessage: string;
 }
 
+/** The 10%-off popup. Same signup as the Tea List form. */
+export interface TeaPopupContent {
+  /**
+   * Off until the welcome email has passed its test. See it on any page with
+   * ?popup=preview at the end of the address.
+   */
+  enabled: boolean;
+  title: string;
+  body: string;
+  nameLabel: string;
+  emailLabel: string;
+  buttonLabel: string;
+  declineLabel: string;
+  smallPrint: string;
+  successMessage: string;
+  /** Under the thank-you: a second signup gets no second welcome email. */
+  alreadyJoined: string;
+  errorMessage: string;
+}
+
 /** One Tea Starter Kit. Every field stays empty until Ethan sends it. */
 export interface StarterKit {
   name: string;
@@ -228,6 +248,7 @@ export interface HomeContent {
   about: AboutContent;
   contact: ContactContent;
   teaList: TeaListContent;
+  teaPopup: TeaPopupContent;
 }
 
 /**
@@ -664,5 +685,20 @@ export const HOME: HomeContent = {
     buttonLabel: "Join the list",
     successMessage: "You're on the list. Watch your inbox.",
     errorMessage: "Something went wrong. Please try again in a moment.",
+  },
+
+  // verbatim, except the last two lines
+  teaPopup: {
+    enabled: false,
+    title: "10% off your first tea session*",
+    body: "Join the tea list and I'll send you the code, plus a note every two weeks.",
+    nameLabel: "First name",
+    emailLabel: "Email",
+    buttonLabel: "Send me 10% off",
+    declineLabel: "No thanks",
+    smallPrint: "*Private sessions, 1–5 guests. Unsubscribe anytime.",
+    successMessage: "Check your inbox. Your 10% off is on its way.",
+    alreadyJoined: "Already on the list? Your code is in the first email I sent you.",
+    errorMessage: "That didn't go through. Please try again in a moment.",
   },
 };

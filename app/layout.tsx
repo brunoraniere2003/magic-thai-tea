@@ -5,6 +5,7 @@ import { MotionProvider } from "@/lib/animations/MotionProvider";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { Eggs } from "@/components/eggs/Eggs";
+import { TeaPopup } from "@/components/shared/TeaPopup";
 import "./globals.css";
 
 // Fraunces with the SOFT and optical-size axes: the same headings as entertheteatemple.com
@@ -81,6 +82,7 @@ export default function RootLayout({
           {children}
           <Footer />
           <Eggs />
+          <TeaPopup />
         </MotionProvider>
       </body>
     </html>
