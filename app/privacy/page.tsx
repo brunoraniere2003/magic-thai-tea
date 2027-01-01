@@ -40,7 +40,7 @@ export default function Privacy() {
           <p className="mt-3 font-sans text-base leading-relaxed text-stone">{section.text}</p>
         </section>
       ))}
-      <p className="mt-12 font-sans text-sm text-stone">Last updated December 24, 2026.</p>
+      <p className="mt-12 font-sans text-sm text-stone">Last updated January 1, 2027.</p>
     </main>
   );
 }

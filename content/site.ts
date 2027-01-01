@@ -124,7 +124,7 @@ export const SITE: Site = {
   gathering: { perGuest: 125, minGuests: 6, hours: 2 },
   newsletter: {
     // https://assets.mailerlite.com/jsonp/<account>/forms/<form>/subscribe
-    mailerlite: "",
+    mailerlite: "https://assets.mailerlite.com/jsonp/2896168/forms/208354292554269918/subscribe",
     url: "https://entertheteatemple.com/tea-list",
     formName: "tea-list",
   },
